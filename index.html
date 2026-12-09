@@ -1,0 +1,3087 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#051329">
+<meta name="description" content="خطتي اليومية، رفيق يومك الروحي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>خطتي اليومية — النسخة الملكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #040e1f;
+  --bg-main: #081c3a;
+  --bg-accent: #103263;
+  --card-bg: rgba(13, 36, 72, 0.76);
+  --card-border: rgba(226, 190, 105, 0.35);
+  --gold-light: #fff3cc;
+  --gold-main: #e2be69;
+  --gold-dark: #a87f28;
+  --text-main: #fcf6e6;
+  --text-muted: #d6c392;
+  --success: #7ee2a8;
+  --danger: #ff8a8a;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --nav-height: 78px;
+  --shadow-glow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(226, 190, 105, 0.1);
+}
+
+/* الوضع النهاري الدافئ (وضع القراءة المريحة) */
+body.theme-light {
+  --bg-deep: #ebe2ce;
+  --bg-main: #f7f1e3;
+  --bg-accent: #fffaf0;
+  --card-bg: rgba(255, 252, 244, 0.92);
+  --card-border: rgba(176, 130, 42, 0.35);
+  --gold-light: #5c3d09;
+  --gold-main: #a3741c;
+  --gold-dark: #7a540e;
+  --text-main: #1f2430;
+  --text-muted: #5e5544;
+  --success: #1b7a46;
+  --danger: #b82c2c;
+  --shadow-glow: 0 10px 28px rgba(74, 55, 18, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at top center, var(--bg-accent) 0%, var(--bg-main) 48%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* زخارف قبطية ونجوم في الخلفية */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(2px 2px at 18% 12%, rgba(255, 240, 194, 0.35) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 20%, rgba(255, 240, 194, 0.3) 50%, transparent 100%),
+    radial-gradient(2px 2px at 48% 58%, rgba(255, 240, 194, 0.18) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 15% 85%, rgba(255, 240, 194, 0.25) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 78%, rgba(255, 240, 194, 0.25) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.theme-light::before {
+  opacity: 0.15;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 14px 16px calc(var(--nav-height) + 42px);
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* شريط الأدوات العلوي السريع */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 2px 10px;
+}
+
+.icon-chip {
+  background: rgba(12, 33, 66, 0.72);
+  border: 1px solid var(--card-border);
+  color: var(--gold-light);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(10px);
+}
+
+body.theme-light .icon-chip {
+  background: rgba(255, 250, 238, 0.9);
+}
+
+/* الهيدر والشعار الملكي */
+.header {
+  text-align: center;
+  padding: 4px 5px 16px;
+}
+
+.logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  margin: auto;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(from 0deg, var(--gold-light), var(--gold-main), var(--gold-dark), var(--gold-main), var(--gold-light));
+  box-shadow: 0 0 32px rgba(226, 190, 105, 0.42);
+  animation: floatLogo 5s ease-in-out infinite;
+}
+
+.logo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(226, 190, 105, 0.45);
+  animation: spinSlow 28s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #081c3a;
+}
+
+.logo-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1b497d, #081c3a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-family: 'Amiri', serif;
+  font-size: 35px;
+  font-weight: 700;
+  margin: 12px 0 0;
+  background: linear-gradient(to bottom, #fff7dd, #d8ae50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+}
+
+body.theme-light h1 {
+  background: linear-gradient(to bottom, #6e4a0c, #a3741c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-light);
+  background: rgba(9, 27, 56, 0.88);
+  border: 1px solid rgba(226, 190, 105, 0.5);
+  border-radius: 999px;
+  padding: 7px 18px;
+  margin-top: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+}
+
+body.theme-light .status-pill {
+  background: #fff9eb;
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-main);
+  box-shadow: 0 0 10px var(--gold-main);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* البطاقات الزجاجية الفاخرة */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin: 12px 0;
+  color: var(--text-main);
+  box-shadow: var(--shadow-glow);
+  animation: fadeSlideUp 0.35s ease-out;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3.5px;
+  background: linear-gradient(180deg, transparent, var(--gold-main), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2, h3 {
+  margin-top: 0;
+  color: var(--gold-light);
+  font-weight: 800;
+}
+
+/* بطاقة الترحيب والإنجاز اليومي */
+.welcome-card {
+  background: linear-gradient(135deg, rgba(25, 64, 118, 0.86), rgba(10, 29, 60, 0.92));
+  border: 1px solid rgba(226, 190, 105, 0.55);
+  padding: 18px 20px;
+}
+
+body.theme-light .welcome-card {
+  background: linear-gradient(135deg, #fffdf7, #f5ebd4);
+}
+
+.welcome-card::after {
+  content: "✦";
+  position: absolute;
+  left: 16px;
+  bottom: -26px;
+  font-size: 98px;
+  color: rgba(255, 240, 194, 0.07);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.welcome-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.welcome-text {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.date-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* شريط التقدم الروحي اليومي + العداد المتواصل */
+.progress-strip {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(226, 190, 105, 0.3);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: var(--gold-light);
+}
+
+.streak-badge {
+  background: linear-gradient(135deg, rgba(226, 190, 105, 0.25), rgba(226, 190, 105, 0.1));
+  border: 1px solid rgba(226, 190, 105, 0.5);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(5, 16, 36, 0.65);
+  overflow: hidden;
+  border: 1px solid rgba(226, 190, 105, 0.25);
+}
+
+body.theme-light .progress-bar-bg {
+  background: rgba(163, 116, 28, 0.15);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-main), #fff0b8);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* شبكة الاختصارات السريعة */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.quick-tile {
+  background: linear-gradient(145deg, rgba(22, 58, 106, 0.85), rgba(12, 34, 68, 0.9));
+  border: 1px solid rgba(226, 190, 105, 0.45);
+  border-radius: 18px;
+  padding: 15px 14px;
+  color: var(--gold-light);
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+body.theme-light .quick-tile {
+  background: linear-gradient(145deg, #fffdf8, #f3e8cf);
+}
+
+.quick-tile:hover {
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.tile-icon {
+  font-size: 26px;
+}
+
+.tile-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.tile-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* الأزرار */
+button, input, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.mainbtn {
+  width: 100%;
+  padding: 16px 18px;
+  margin: 8px 0;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(226, 190, 105, 0.58);
+  background: linear-gradient(135deg, #174175 0%, #0f2c54 100%);
+  color: var(--gold-light);
+  font-size: 16.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+body.theme-light .mainbtn {
+  background: linear-gradient(135deg, #fffdf7 0%, #f3e7cb 100%);
+}
+
+.mainbtn:hover {
+  border-color: var(--gold-light);
+  box-shadow: 0 8px 22px rgba(226, 190, 105, 0.2);
+}
+
+.btn-icon {
+  font-size: 21px;
+  margin-left: 10px;
+}
+
+.btn-arrow {
+  font-size: 15px;
+  color: var(--gold-main);
+  opacity: 0.9;
+}
+
+.smallbtn {
+  background: linear-gradient(135deg, #ebd084 0%, #cfa546 100%);
+  color: #071936;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 4px 3px;
+  box-shadow: 0 4px 12px rgba(216, 183, 101, 0.25);
+}
+
+.smallbtn:hover {
+  filter: brightness(1.06);
+}
+
+.backbtn {
+  background: rgba(12, 34, 68, 0.68);
+  color: var(--gold-light);
+  border: 1px solid rgba(226, 190, 105, 0.45);
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.theme-light .backbtn {
+  background: rgba(255, 250, 238, 0.9);
+}
+
+.danger-btn {
+  background: rgba(255, 107, 107, 0.16);
+  color: var(--danger);
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  box-shadow: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* حقول الإدخال */
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px 15px;
+  margin: 6px 0 12px;
+  border: 1px solid rgba(226, 190, 105, 0.5);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #162238;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--gold-main);
+  box-shadow: 0 0 0 3px rgba(226, 190, 105, 0.28);
+}
+
+textarea {
+  min-height: 220px;
+  resize: vertical;
+  line-height: 2;
+}
+
+.linepaper {
+  background-color: #fffdf7;
+  color: #1c283b;
+  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 34px, #d5e1ee 35px);
+  line-height: 35px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  min-height: 280px;
+  font-size: 16.5px;
+}
+
+/* قسم لمسة اليوم الروحية */
+.daily-inspire {
+  background: linear-gradient(155deg, rgba(24, 63, 114, 0.88) 0%, rgba(10, 28, 58, 0.94) 100%);
+  text-align: center;
+  border: 1.5px solid rgba(226, 190, 105, 0.65);
+}
+
+body.theme-light .daily-inspire {
+  background: linear-gradient(155deg, #fffdf7 0%, #f5ebd5 100%);
+}
+
+.inspire-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.verse-today {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  line-height: 1.85;
+  padding: 16px 14px;
+  border-radius: 15px;
+  background: rgba(6, 20, 43, 0.65);
+  border: 1px solid rgba(226, 190, 105, 0.35);
+  color: #fff7df;
+}
+
+body.theme-light .verse-today {
+  background: #fff9eb;
+  color: #2b2110;
+}
+
+.verse-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.challenge-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(226, 190, 105, 0.35);
+}
+
+.challenge-title {
+  font-size: 15px;
+  color: var(--gold-main);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.challenge-today {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.challenge-done {
+  color: var(--success);
+  font-weight: 800;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+/* المسبحة الإلكترونية / صلاة يسوع */
+.tasbih-ring {
+  width: 190px;
+  height: 190px;
+  margin: 16px auto;
+  border-radius: 50%;
+  border: 4px solid var(--gold-main);
+  background: radial-gradient(circle, rgba(28, 72, 128, 0.9), rgba(9, 25, 52, 0.96));
+  box-shadow: 0 0 32px rgba(226, 190, 105, 0.3), inset 0 0 20px rgba(226, 190, 105, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+body.theme-light .tasbih-ring {
+  background: radial-gradient(circle, #fffdf7, #eedfb9);
+}
+
+.tasbih-ring:active {
+  transform: scale(0.94);
+  box-shadow: 0 0 42px rgba(226, 190, 105, 0.55);
+}
+
+.tasbih-count {
+  font-family: 'Amiri', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.tasbih-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* جدول مواعيد الصلوات وسجل الإنجاز */
+.prayer-schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border-radius: 14px;
+  background: rgba(9, 27, 56, 0.65);
+  border: 1px solid rgba(226, 190, 105, 0.3);
+}
+
+body.theme-light .prayer-schedule-item {
+  background: #fffaf0;
+}
+
+.prayer-schedule-item.done {
+  border-color: var(--success);
+  background: rgba(126, 226, 168, 0.12);
+}
+
+/* قسم الصلاة */
+.question {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.8;
+  margin: 10px 0 16px;
+}
+
+.choice-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.choice {
+  flex: 1;
+  max-width: 185px;
+  padding: 14px;
+  font-size: 16.5px;
+}
+
+#message {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.8;
+  color: var(--gold-light);
+}
+
+.prayer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(226, 190, 105, 0.35);
+}
+
+.font-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.font-btn {
+  background: rgba(9, 27, 56, 0.85);
+  color: var(--gold-light);
+  border: 1px solid rgba(226, 190, 105, 0.5);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+body.theme-light .font-btn {
+  background: #fff9eb;
+}
+
+.prayer-body {
+  font-family: 'Amiri', Tahoma, serif;
+  white-space: pre-wrap;
+  line-height: 2.2;
+  font-size: 20px;
+  color: var(--text-main);
+  text-align: justify;
+}
+
+/* وضع التركيز الكامل لقراءة الصلاة */
+body.focus-reading .header,
+body.focus-reading .top-bar,
+body.focus-reading .bottom-nav,
+body.focus-reading .footer,
+body.focus-reading #prayerControlCard,
+body.focus-reading #prayerBackBtn {
+  display: none !important;
+}
+
+body.focus-reading #app {
+  max-width: 720px;
+  padding-top: 12px;
+}
+
+/* القوائم والروابط */
+.listitem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px 16px;
+  margin: 9px 0;
+  border: 1px solid rgba(226, 190, 105, 0.45);
+  border-radius: 14px;
+  background: rgba(15, 42, 82, 0.75);
+  color: var(--gold-light);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: right;
+}
+
+body.theme-light .listitem {
+  background: #fffaf0;
+}
+
+.reading-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(226, 190, 105, 0.5);
+  border-radius: 14px;
+  color: var(--gold-light);
+  background: linear-gradient(135deg, #163d6e, #0e284b);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+body.theme-light .reading-link {
+  background: linear-gradient(135deg, #fffdf7, #f3e7cb);
+}
+
+/* أسئلة فحص النفس السريعة */
+.exam-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.prompt-chip {
+  background: rgba(226, 190, 105, 0.15);
+  border: 1px solid rgba(226, 190, 105, 0.45);
+  color: var(--gold-light);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* معلومات الخصوصية وحول البرنامج */
+.privacy-note {
+  font-size: 13.5px;
+  line-height: 1.85;
+  background: rgba(7, 21, 45, 0.65);
+  border: 1px dashed rgba(226, 190, 105, 0.45);
+  border-radius: 14px;
+  padding: 13px 15px;
+  color: var(--text-muted);
+}
+
+body.theme-light .privacy-note,
+body.theme-light .info-box {
+  background: rgba(255, 250, 238, 0.9);
+}
+
+.info-box {
+  background: rgba(7, 21, 45, 0.65);
+  border: 1px solid rgba(226, 190, 105, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 10px 0;
+  line-height: 2;
+  font-size: 15.5px;
+  color: var(--text-main);
+  white-space: pre-line;
+}
+
+.phone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #174175, #0e294d);
+  border: 1px solid var(--gold-main);
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  direction: ltr;
+}
+
+body.theme-light .phone-badge {
+  background: #fff9eb;
+}
+
+.celebrate {
+  font-size: 24px;
+  text-align: center;
+  line-height: 1.9;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+#passwordError {
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* الفوتر */
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  border-top: 1px solid rgba(226, 190, 105, 0.3);
+  padding: 18px 10px 8px;
+  margin-top: auto;
+}
+
+.footer button {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* إشعار أنيق (Toast) */
+.toast {
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: linear-gradient(135deg, #1b4b85, #0d274b);
+  color: #fff3cc;
+  border: 1.5px solid var(--gold-main);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* شريط التقدم العلوي عند قراءة الصلاة */
+.read-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to left, #fff0c2, var(--gold-main));
+  width: 0%;
+  z-index: 1000;
+  transition: width 0.1s;
+}
+
+/* شريط التنقل السفلي العائم */
+.bottom-nav {
+  position: fixed;
+  z-index: 5000;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(570px, calc(100% - 20px));
+  min-height: 70px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 3px;
+  border: 1px solid rgba(226, 190, 105, 0.42);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(7, 24, 50, 0.96), rgba(14, 42, 79, 0.96));
+  box-shadow: 0 12px 36px rgba(0,0,0,0.5), 0 0 24px rgba(226, 190, 105, 0.12);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+body.theme-light .bottom-nav {
+  background: rgba(255, 251, 242, 0.96);
+  box-shadow: 0 10px 28px rgba(74, 55, 18, 0.18);
+}
+
+.bottom-nav.nav-hidden { display: none; }
+
+.nav-item {
+  min-width: 0;
+  flex: 1;
+  height: 55px;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 25px;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.nav-item.active {
+  color: var(--gold-light);
+  background: linear-gradient(145deg, rgba(226, 190, 105, 0.24), rgba(226, 190, 105, 0.08));
+  box-shadow: inset 0 0 0 1px rgba(226, 190, 105, 0.28);
+}
+
+.nav-item.nav-feature .nav-icon {
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 240, 194, 0.7);
+  background: linear-gradient(145deg, #f3d98e, #bd913d);
+  color: #10284b;
+  font-size: 20px;
+  box-shadow: 0 5px 16px rgba(226, 190, 105, 0.35);
+}
+</style>
+</head>
+<body>
+<div class="read-progress" id="readProgress"></div>
+<div id="toast" class="toast"></div>
+
+<div id="app">
+  <!-- شريط علوي للتحكم السريع -->
+  <div class="top-bar">
+    <button class="icon-chip" onclick="toggleTheme()" id="themeToggleBtn" title="تبديل المظهر">☀️ وضع القراءة</button>
+    <button class="icon-chip" onclick="showPage('tasbihPage')">📿 مسبحة يسوع</button>
+  </div>
+
+  <header class="header">
+    <div class="logo-wrap">
+      <img class="logo" src="icon.svg" alt="شعار البرنامج" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="logo-fallback" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#e5c67b" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M32 14V50M20 26H44" stroke="#ffe5a0" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M22 44C26 39 38 39 42 44" stroke="#d7b568" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <h1>خطتي اليومية</h1>
+    <div class="subtitle">رفيق يومك الروحي</div>
+    <div class="status-pill"><span class="pulse-dot"></span><span id="prayerClockBadge"></span></div>
+  </header>
+
+  <!-- ملاحظة التحميل التلقائي في بداية البرنامج -->
+  <div class="card" style="padding:13px 16px;margin-top:4px;margin-bottom:10px" id="autoDownloadBanner">
+    <div class="privacy-note" style="margin:0">
+      <strong>📥 تحميل تلقائي عند أول فتح:</strong> بمجرد فتح البرنامج بوجود الإنترنت، يتم تحميل الكتاب المقدس بالكامل والملفات المطلوبة تلقائياً في الخلفية ليبقى متاحاً معك للقراءة بدون إنترنت، مع الحفاظ على جميع مزايا وإعدادات البرنامج. <span id="autoSyncStatus" style="color:var(--gold-light);font-weight:700"></span>
+    </div>
+  </div>
+
+  <!-- شاشة التسجيل الأول -->
+  <section id="setup" class="hidden">
+    <div class="card">
+      <h3>أهلاً بيك، خلينا نتعرف عليك ✨</h3>
+      <p class="muted">بياناتك بتتحفظ على جهازك بس عشان نرحب بيك كل يوم ونتابع خطتك الروحية.</p>
+      <label>اسمك</label>
+      <input id="profileName" placeholder="اكتب اسمك هنا...">
+      <label>تاريخ ميلادك</label>
+      <input id="profileBirth" type="date">
+      <button class="mainbtn" style="justify-content:center;margin-top:14px" onclick="saveProfile()">ابدأ رحلتك اليومية 🌿</button>
+    </div>
+  </section>
+
+  <!-- الشاشة الرئيسية -->
+  <section id="home">
+    <div class="card welcome-card">
+      <div class="welcome-top">
+        <div>
+          <div class="welcome-text" id="welcome"></div>
+          <div class="date-sub" id="todayDateText"></div>
+        </div>
+        <div style="font-size:30px">🕊️</div>
+      </div>
+
+      <!-- شريط التقدم اليومي والمداومة -->
+      <div class="progress-strip">
+        <div class="progress-meta">
+          <span id="dailyGoalText">إنجاز اليوم: ٠٪</span>
+          <span class="streak-badge" id="streakBadge">🔥 ٠ أيام متواصلة</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="dailyGoalBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- اختصارات سريعة 2x2 -->
+    <div class="quick-grid">
+      <button class="quick-tile" onclick="openPrayersMenu()">
+        <span class="tile-icon">📖</span>
+        <div>
+          <div class="tile-title">صلاة الساعة</div>
+          <div class="tile-sub" id="quickPrayerSub">الأجبية المقدسة</div>
+        </div>
+      </button>
+      <button class="quick-tile" onclick="showPage('bible')">
+        <span class="tile-icon">✝️</span>
+        <div>
+          <div class="tile-title">الكتاب المقدس</div>
+          <div class="tile-sub" id="quickBibleSub">ورد القراءة اليومي</div>
+        </div>
+      </button>
+      <button class="quick-tile" onclick="openExamination()">
+        <span class="tile-icon">🕯️</span>
+        <div>
+          <div class="tile-title">فحص النفس</div>
+          <div class="tile-sub">مساحة سرية محمية</div>
+        </div>
+      </button>
+      <button class="quick-tile" onclick="showPage('tasbihPage')">
+        <span class="tile-icon">📿</span>
+        <div>
+          <div class="tile-title">مسبحة يسوع</div>
+          <div class="tile-sub">«يا ربي يسوع المسيح ارحمني»</div>
+        </div>
+      </button>
+    </div>
+
+    <button class="mainbtn" onclick="showPage('notes')">
+      <span><span class="btn-icon">📝</span>ملاحظاتي وتأملاتي (<span id="notesCountBadge">0</span>)</span>
+      <span class="btn-arrow">◀</span>
+    </button>
+
+    <div class="daily-inspire card">
+      <div class="inspire-title">✦ لمسة اليوم الروحية ✦</div>
+      <div id="verseToday" class="verse-today"></div>
+      <div class="verse-actions">
+        <button class="smallbtn backbtn" style="font-size:13px;padding:7px 14px" onclick="copyTodayVerse()">📋 نسخ الآية</button>
+        <button class="smallbtn backbtn" style="font-size:13px;padding:7px 14px" onclick="nextVerse()">🔄 آية أخرى</button>
+      </div>
+      <div class="challenge-box">
+        <div class="challenge-title">🌱 تحدّي النهارده</div>
+        <div id="challengeToday" class="challenge-today"></div>
+        <button class="smallbtn" id="challengeDoneBtn" onclick="markChallengeDone()">خلصت التحدي ✓</button>
+        <div id="challengeDoneMsg" class="hidden challenge-done">ربنا يقوّيك، خطوة صغيرة بإخلاص تفرق ❤️</div>
+      </div>
+    </div>
+
+    <!-- النسخ الاحتياطي والخصوصية -->
+    <div class="card" style="padding:15px">
+      <div class="privacy-note">
+        <strong>🔒 خصوصيتك محفوظة:</strong> بياناتك وملاحظاتك محفوظة على جهازك فقط، ولا تُرسل لأي خادم خارجي.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px">
+        <button class="smallbtn backbtn" style="font-size:12.5px;padding:8px 12px" onclick="exportBackup()">💾 حفظ نسخة احتياطية</button>
+        <button class="smallbtn backbtn" style="font-size:12.5px;padding:8px 12px" onclick="document.getElementById('importFile').click()">📂 استعادة نسخة</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)">
+        <button class="smallbtn backbtn" style="font-size:12.5px;padding:8px 12px" onclick="resetProfile()">✏️ تعديل الاسم/الميلاد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- دليل اليوم -->
+  <section id="daily" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('home')">➔ رجوع للرئيسية</button>
+    <div class="card">
+      <h3>☀️ دليل اليوم الروحي</h3>
+      <button class="mainbtn" onclick="openPrayersMenu()">
+        <span><span class="btn-icon">📖</span>صلوات الأجبية المقدسة</span>
+        <span class="btn-arrow">◀</span>
+      </button>
+      <button class="mainbtn" onclick="showPage('bible')">
+        <span><span class="btn-icon">✝️</span>قراءة الكتاب المقدس</span>
+        <span class="btn-arrow">◀</span>
+      </button>
+      <button class="mainbtn" onclick="showPage('tasbihPage')">
+        <span><span class="btn-icon">📿</span>المسبحة الإلكترونية (صلاة يسوع)</span>
+        <span class="btn-arrow">◀</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- الصلاة -->
+  <section id="prayers" class="hidden">
+    <button id="prayerBackBtn" class="smallbtn backbtn" onclick="showPage('daily')">➔ رجوع</button>
+    <div class="card" id="prayerControlCard">
+      <h3 id="prayerNowTitle" style="text-align:center;font-size:23px">الصلاة</h3>
+      <div class="question" id="prayerQuestion">صليت صلاة الساعة دي ولا لسه؟</div>
+      <div class="choice-row">
+        <button class="smallbtn choice" onclick="prayed()">أيوه صليت ✓</button>
+        <button class="smallbtn choice backbtn" style="justify-content:center" onclick="notPrayed()">لا، لسه</button>
+      </div>
+      <div id="prayerMessage" class="hidden" style="margin-top:16px;text-align:center">
+        <p id="message"></p>
+        <button class="smallbtn" onclick="showPrayerText()">📖 فتح نص الصلاة الآن</button>
+      </div>
+
+      <!-- متابعة صلوات اليوم -->
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed rgba(226,190,105,0.35)">
+        <div class="muted" style="text-align:center;margin-bottom:10px;font-weight:700">📅 صلوات الأجبية اليوم (اضغط للقراءة أو التحديد):</div>
+        <div id="allPrayersList"></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="prayerTextCard">
+      <div class="prayer-toolbar">
+        <h3 id="prayerTitle" style="margin:0;font-size:21px"></h3>
+        <div class="font-controls">
+          <button class="font-btn" onclick="changePrayerFont(-2)" title="تصغير الخط">أ-</button>
+          <button class="font-btn" onclick="changePrayerFont(2)" title="تكبير الخط">أ+</button>
+          <button class="font-btn" onclick="toggleFocusReading()" id="focusReadBtn">⛶ تركيز</button>
+        </div>
+      </div>
+      <div class="prayer-body" id="prayerText"></div>
+      <div style="text-align:center;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(226,190,105,0.35)">
+        <button class="smallbtn" onclick="completeCurrentPrayer()">✓ أتممت هذه الصلاة</button>
+        <button class="smallbtn backbtn hidden" id="exitFocusBottomBtn" onclick="toggleFocusReading()">✕ إنهاء وضع التركيز</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- المسبحة الإلكترونية -->
+  <section id="tasbihPage" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('home')">➔ رجوع للرئيسية</button>
+    <div class="card" style="text-align:center">
+      <h3>📿 مسبحة صلاة يسوع</h3>
+      <p class="verse-today" style="font-size:19px;margin-bottom:8px">«يا ربي يسوع المسيح ابن الله الحي، ارحمني أنا الخاطئ»</p>
+      <p class="muted">اضغط على الدائرة الذهبية مع كل صلاة</p>
+      <div class="tasbih-ring" onclick="incrementTasbih()">
+        <div class="tasbih-count" id="tasbihCount">0</div>
+        <div class="tasbih-label">اضغط للتسبيح</div>
+      </div>
+      <div class="muted" style="margin-bottom:10px">إجمالي صلواتك المحفوظة: <strong id="tasbihTotal">0</strong></div>
+      <div>
+        <button class="smallbtn backbtn" onclick="resetTasbih()">🔄 تصفير العداد الحالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الكتاب المقدس -->
+  <section id="bible" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('daily')">➔ رجوع</button>
+    <div class="card" id="bible-reader-section">
+      <h3>✝️ الكتاب المقدس</h3>
+      <p class="muted">اختر السفر والإصحاح لقراءة النص مباشرة مع حفظ تلقائي للقراءة بدون إنترنت.</p>
+      <div class="privacy-note" style="margin-bottom:12px">
+        <strong>📌 ملاحظة التحميل بدون إنترنت:</strong> إذا أردت حفظ الكتاب أو السفر للقراءة بدون اتصال بالإنترنت، فيجب توفر الإنترنت لأول مرة ثم اضغط على <strong>«حفظ الكتاب كاملاً»</strong> أو <strong>«حفظ السفر»</strong>.
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <select id="bible-book" onchange="updateChapters()" style="flex:2;min-width:160px;padding:12px 14px;border-radius:13px;border:1px solid var(--card-border);background:var(--bg-accent);color:var(--text-main);font-size:15px;font-weight:700"></select>
+        <select id="bible-chapter" onchange="loadChapterText()" style="flex:1;min-width:110px;padding:12px 14px;border-radius:13px;border:1px solid var(--card-border);background:var(--bg-accent);color:var(--text-main);font-size:15px;font-weight:700"></select>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <button type="button" class="smallbtn backbtn" onclick="prevChapter()">⬅️ السابق</button>
+        <button type="button" class="smallbtn" id="cache-book-btn" onclick="cacheCurrentBook()">💾 حفظ السفر</button>
+        <button type="button" class="smallbtn" id="cache-all-btn" onclick="cacheEntireBible()">📚 حفظ الكتاب كاملاً</button>
+        <button type="button" class="smallbtn backbtn" onclick="nextChapter()">التالي ➡️</button>
+      </div>
+      <div id="bible-bulk-progress" style="display:none;margin-bottom:10px">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="bible-bulk-bar" style="width:0%"></div>
+        </div>
+        <div style="text-align:center;margin-top:6px">
+          <button type="button" class="smallbtn danger-btn" style="font-size:12.5px;padding:6px 14px" onclick="stopBulkBibleCache()">⏹️ إيقاف مؤقت</button>
+        </div>
+      </div>
+
+      <div id="bible-offline-status" class="muted" style="text-align:center;margin-bottom:10px;font-weight:700"></div>
+
+      <div id="bible-text-container" style="background:rgba(7,21,45,0.65);border:1px solid var(--card-border);border-radius:14px;padding:15px;max-height:420px;overflow-y:auto;line-height:2;font-size:18px;color:var(--text-main);text-align:justify">
+        جاري التحميل...
+      </div>
+    </div>
+  </section>
+
+  <!-- فحص النفس -->
+  <section id="examination" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('home')">➔ رجوع للرئيسية</button>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0">🕯️ دليل فحص النفس</h3>
+        <span class="muted" id="examSavedStatus"></span>
+      </div>
+      <p class="muted">مساحتك الخاصة لمراجعة يومك أمام الله. اضغط على أي سؤال لإضافته لصفحتك:</p>
+      <div class="exam-prompts">
+        <button class="prompt-chip" onclick="insertExamPrompt('• كيف كانت علاقتي وصلاتي مع الله اليوم؟')">🙏 صلاتي اليوم</button>
+        <button class="prompt-chip" onclick="insertExamPrompt('• هل سامحت من أساء إليّ وضبطت لساني وغضبي؟')">❤️ المحبة والتسامح</button>
+        <button class="prompt-chip" onclick="insertExamPrompt('• ما أكثر نعمة أشكر الله عليها اليوم؟')">✨ شكر اليوم</button>
+        <button class="prompt-chip" onclick="insertExamPrompt('• ما الخطوة التي أريد تحسينها غدًا بنعمة الله؟')">🌱 قرار الغد</button>
+      </div>
+      <textarea class="linepaper" id="examText" placeholder="اكتب فحص نفسك وتأملاتك هنا..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="smallbtn" style="flex:1" onclick="saveExam()">💾 حفظ فحص النفس</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- كلمة سر فحص النفس -->
+  <section id="passwordPage" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('home')">➔ رجوع</button>
+    <div class="card">
+      <h3 id="passwordTitle">🔒 إنشاء كلمة سر لدليل فحص النفس</h3>
+      <input id="passwordInput" type="password" placeholder="اكتب كلمة السر">
+      <input id="passwordConfirm" type="password" placeholder="تأكيد كلمة السر">
+      <button class="mainbtn" style="justify-content:center" onclick="submitPassword()">تأكيد الدخول</button>
+      <div id="passwordError"></div>
+      <div style="text-align:center;margin-top:10px">
+        <button id="forgotPasswordBtn" class="smallbtn backbtn hidden" style="font-size:13px" onclick="forgotExamPassword()">نسيت كلمة السر؟</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- قائمة الملاحظات -->
+  <section id="notes" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('home')">➔ رجوع للرئيسية</button>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">📝 ملاحظاتي وتأملاتي</h3>
+        <button class="smallbtn" onclick="addNote()">＋ ملاحظة جديدة</button>
+      </div>
+      <input id="noteSearch" placeholder="🔍 ابحث في ملاحظاتك..." oninput="renderNotes()">
+      <div id="notesList"></div>
+    </div>
+  </section>
+
+  <!-- محرر الملاحظات -->
+  <section id="noteEditor" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('notes')">➔ رجوع للملاحظات</button>
+    <div class="card">
+      <label>عنوان الملاحظة</label>
+      <input id="noteTitle" placeholder="مثلاً: تأمل في مزمور اليوم...">
+      <label>المحتوى</label>
+      <textarea class="linepaper" id="noteContent" placeholder="اكتب أفكارك وصلواتك هنا..."></textarea>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="smallbtn" style="flex:2" onclick="saveNote()">💾 حفظ الملاحظة</button>
+        <button class="smallbtn danger-btn" style="flex:1" onclick="deleteNote()">🗑️ حذف</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة عيد الميلاد -->
+  <section id="birthday" class="hidden">
+    <div class="card celebrate">
+      <div style="font-size:36px">🎉🎂🎈✨🎊</div>
+      <h2 style="font-family:'Amiri',serif;font-size:30px">عيد ميلاد سعيد يا <span id="birthdayName"></span>!</h2>
+      <p>ربنا يبارك سنتك الجديدة ويملأها سلام ونعمة وفرح دائم.</p>
+      <div style="font-size:32px;margin:10px 0">🎈🕊️✨🎂🎊</div>
+      <button class="mainbtn" style="justify-content:center" onclick="showPage('home')">دخول التطبيق 🌿</button>
+    </div>
+  </section>
+
+  <!-- حول البرنامج -->
+  <section id="aboutPage" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('home')">➔ رجوع للرئيسية</button>
+    <div class="card">
+      <h3>ⓘ حول البرنامج</h3>
+      <div class="info-box">برنامج «خطتي اليومية» رفيق يومي بسيط ومُنظّم يهدف إلى مساندتك في حياتك الروحية اليومية عبر مواعيد الأجبية، قراءة الكتاب المقدس، المسبحة الإلكترونية، فحص النفس بخصوصية وأمان، وتدوين ملاحظاتك وتأملاتك في مكان واحد هادئ ومريح.
+
+ولمناقشة مسؤول البرنامج في أشياء أو إضافات حول البرنامج يمكن التواصل معه عبر الرقم الآتي:</div>
+      <div style="text-align:center">
+        <a class="phone-badge" href="tel:01094500343">📞 01094500343</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- دعم البرنامج -->
+  <section id="supportPage" class="hidden">
+    <button class="smallbtn backbtn" onclick="showPage('home')">➔ رجوع للرئيسية</button>
+    <div class="card">
+      <h3>🤍 دعم البرنامج</h3>
+      <div class="info-box">أكبر دعم تقدّمونه لنا هو أن تذكرونا في صلواتكم؛ فبصلواتكم يثمر هذا العمل ويستمر لخدمة كل نفس باحثة عن السلام والاتصال بالله.</div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="القوائم الرئيسية">
+    <button class="nav-item active" data-page="home" onclick="navigateBottom('home')" aria-label="الرئيسية">
+      <span class="nav-icon">⌂</span><span>الرئيسية</span>
+    </button>
+    <button class="nav-item" data-page="daily" onclick="navigateBottom('daily')" aria-label="دليل اليوم">
+      <span class="nav-icon">☼</span><span>دليل اليوم</span>
+    </button>
+    <button class="nav-item nav-feature" data-page="prayers" onclick="navigateBottom('prayers')" aria-label="الصلوات">
+      <span class="nav-icon">✝</span><span>الصلوات</span>
+    </button>
+    <button class="nav-item" data-page="notes" onclick="navigateBottom('notes')" aria-label="ملاحظاتي">
+      <span class="nav-icon">✎</span><span>ملاحظاتي</span>
+    </button>
+    <button class="nav-item" data-page="examination" onclick="navigateBottom('examination')" aria-label="فحص النفس">
+      <span class="nav-icon">♡</span><span>فحص النفس</span>
+    </button>
+  </nav>
+
+  <footer class="footer">
+    <button onclick="showPage('aboutPage')">ⓘ حول البرنامج</button>
+    <button onclick="showPage('supportPage')">🤍 دعم البرنامج</button>
+  </footer>
+</div>
+
+<script>
+const pages = ['setup','home','daily','prayers','tasbihPage','bible','examination','passwordPage','notes','noteEditor','birthday','aboutPage','supportPage'];
+let selectedPrayerName = '';
+let currentPrayerFontSize = parseInt(localStorage.getItem('prayerFontSize') || '20');
+let customVerseOffset = 0;
+
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* تبديل الوضع الليلي الملكي والوضع النهاري الدافئ */
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  document.body.classList.toggle('theme-light', isLight);
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = isLight ? '🌙 الوضع الملكي' : '☀️ وضع القراءة';
+}
+
+function toggleTheme() {
+  const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+  localStorage.setItem('appTheme', next);
+  applyTheme(next);
+}
+
+const prayerTimes = [
+  {start:6, end:9, name:'صلاة باكر', timeLabel:'٦ – ٩ ص'},
+  {start:9, end:12, name:'صلاة الساعة الثالثة', timeLabel:'٩ – ١٢ ظ'},
+  {start:12, end:15, name:'صلاة الساعة السادسة', timeLabel:'١٢ – ٣ م'},
+  {start:15, end:17, name:'صلاة الساعة التاسعة', timeLabel:'٣ – ٥ م'},
+  {start:17, end:18, name:'صلاة الغروب', timeLabel:'٥ – ٦ م'},
+  {start:18, end:23, name:'صلاة النوم', timeLabel:'٦ – ١١ م'}
+];
+
+function getCurrentPrayer() {
+  let h = new Date().getHours();
+  return prayerTimes.find(p => h >= p.start && h < p.end);
+}
+
+function refreshPrayerBadge() {
+  let el = document.getElementById('prayerClockBadge');
+  let sub = document.getElementById('quickPrayerSub');
+  let p = getCurrentPrayer();
+  if (el) el.textContent = p ? ('الوقت الآن: ' + p.name) : 'خارج مواعيد الصلوات (٦ ص – ١١ م)';
+  if (sub) sub.textContent = p ? p.name : 'كل صلوات الأجبية';
+}
+
+/* تتبع إنجاز اليوم والمداومة (Streak) */
+function getDonePrayersToday() {
+  try {
+    return JSON.parse(localStorage.getItem('prayersDone_' + todayStr()) || '[]');
+  } catch (e) { return []; }
+}
+
+function markPrayerDoneToday(name) {
+  if (!name) return;
+  let list = getDonePrayersToday();
+  if (!list.includes(name)) {
+    list.push(name);
+    localStorage.setItem('prayersDone_' + todayStr(), JSON.stringify(list));
+    recordActivityToday();
+  }
+  updateDailyProgressUI();
+}
+
+function recordActivityToday() {
+  const today = todayStr();
+  let days = [];
+  try { days = JSON.parse(localStorage.getItem('activeDays') || '[]'); } catch(e) { days = []; }
+  if (!days.includes(today)) {
+    days.push(today);
+    localStorage.setItem('activeDays', JSON.stringify(days));
+  }
+}
+
+function calculateStreak() {
+  let days = [];
+  try { days = JSON.parse(localStorage.getItem('activeDays') || '[]'); } catch(e) { days = []; }
+  if (!days.length) return 0;
+  const set = new Set(days);
+  let streak = 0;
+  let d = new Date();
+  if (!set.has(d.toISOString().slice(0,10))) {
+    d.setDate(d.getDate() - 1);
+  }
+  while (set.has(d.toISOString().slice(0,10))) {
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
+
+function updateDailyProgressUI() {
+  const donePrayers = getDonePrayersToday().length;
+  const challengeDone = localStorage.getItem('challengeDone_' + todayStr()) === '1' ? 1 : 0;
+  const bibleDone = localStorage.getItem('bibleReadDate') === todayStr() ? 1 : 0;
+  // 6 صلوات + تحدي اليوم + قراءة الكتاب = 8 مهام
+  const totalTasks = 8;
+  const completed = Math.min(totalTasks, donePrayers + challengeDone + bibleDone);
+  const pct = Math.round((completed / totalTasks) * 100);
+
+  const goalText = document.getElementById('dailyGoalText');
+  const goalBar = document.getElementById('dailyGoalBar');
+  const streakBadge = document.getElementById('streakBadge');
+  if (goalText) goalText.textContent = `إنجاز اليوم: ${pct}٪ (${donePrayers}/٦ صلوات)`;
+  if (goalBar) goalBar.style.width = pct + '%';
+  const s = calculateStreak();
+  if (streakBadge) streakBadge.textContent = s === 1 ? '🔥 يوم واحد متواصل' : `🔥 ${s} أيام متواصلة`;
+}
+
+function showPage(id) {
+  document.body.classList.remove('focus-reading');
+  pages.forEach(p => document.getElementById(p).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  refreshPrayerBadge();
+  updateBottomNav(id);
+  updateDailyProgressUI();
+  if (id === 'notes') renderNotes();
+  if (id === 'bible') initBible();
+}
+
+function updateBottomNav(page) {
+  const nav = document.getElementById('bottomNav');
+  if (!nav) return;
+  const mainPages = ['home','daily','prayers','bible','examination','notes','tasbihPage'];
+  nav.classList.toggle('nav-hidden', !mainPages.includes(page));
+  const active = (page === 'bible' || page === 'tasbihPage') ? 'daily' : page;
+  nav.querySelectorAll('.nav-item').forEach(btn => {
+    const selected = btn.dataset.page === active;
+    btn.classList.toggle('active', selected);
+    if (selected) btn.setAttribute('aria-current','page');
+    else btn.removeAttribute('aria-current');
+  });
+}
+
+function navigateBottom(page) {
+  if (page === 'prayers') { openPrayersMenu(); return; }
+  if (page === 'examination') { openExamination(); return; }
+  showPage(page);
+}
+
+function formatArabicDate() {
+  try {
+    return new Intl.DateTimeFormat('ar-EG', {weekday:'long', year:'numeric', month:'long', day:'numeric'}).format(new Date());
+  } catch (e) { return ''; }
+}
+
+function updateWelcome() {
+  let prof = {};
+  try { prof = JSON.parse(localStorage.getItem('profile') || '{}') || {}; } catch(e) { prof = {}; }
+  if (!prof.name) {
+    showPage('setup');
+    return;
+  }
+  let h = new Date().getHours();
+  let greeting = h < 12 ? 'صباح النور والبركة' : 'مساء النور والسلام';
+  document.getElementById('welcome').textContent = greeting + ' يا ' + prof.name + ' 🌿';
+  document.getElementById('todayDateText').textContent = formatArabicDate();
+
+  let today = new Date();
+  let birth = prof.birth ? new Date(prof.birth + 'T00:00:00') : null;
+  if (birth && birth.getDate() === today.getDate() && birth.getMonth() === today.getMonth()) {
+    document.getElementById('birthdayName').textContent = prof.name;
+    showPage('birthday');
+  } else {
+    showPage('home');
+  }
+}
+
+function saveProfile() {
+  let name = document.getElementById('profileName').value.trim();
+  let birth = document.getElementById('profileBirth').value;
+  if (!name || !birth) {
+    showToast('من فضلك اكتب الاسم وتاريخ الميلاد');
+    return;
+  }
+  localStorage.setItem('profile', JSON.stringify({name, birth}));
+  showToast('أهلاً بيك يا ' + name + ' ✨');
+  updateWelcome();
+}
+
+function openPrayersMenu() {
+  let p = getCurrentPrayer();
+  selectedPrayerName = p ? p.name : 'صلاة باكر';
+  document.getElementById('prayerNowTitle').textContent = p ? p.name : 'صلوات الأجبية';
+  document.getElementById('prayerMessage').classList.add('hidden');
+  document.getElementById('prayerTextCard').classList.add('hidden');
+  renderAllPrayersSchedule();
+  showPage('prayers');
+}
+
+function renderAllPrayersSchedule() {
+  const container = document.getElementById('allPrayersList');
+  if (!container) return;
+  const doneList = getDonePrayersToday();
+  container.innerHTML = '';
+  prayerTimes.forEach(pt => {
+    const isDone = doneList.includes(pt.name);
+    const row = document.createElement('div');
+    row.className = 'prayer-schedule-item' + (isDone ? ' done' : '');
+    row.innerHTML = `
+      <div>
+        <div style="font-weight:800;font-size:15px">${isDone ? '✅ ' : '🕯️ '}${pt.name}</div>
+        <div class="muted" style="font-size:12px">الموعد: ${pt.timeLabel}</div>
+      </div>
+      <button class="smallbtn" style="padding:7px 14px;font-size:13px">قراءة 📖</button>
+    `;
+    row.querySelector('button').onclick = () => {
+      selectedPrayerName = pt.name;
+      document.getElementById('prayerNowTitle').textContent = pt.name;
+      showPrayerText();
+    };
+    container.appendChild(row);
+  });
+}
+
+function prayed() {
+  selectedPrayerName = getCurrentPrayer()?.name || selectedPrayerName;
+  markPrayerDoneToday(selectedPrayerName);
+  renderAllPrayersSchedule();
+  document.getElementById('prayerMessage').classList.remove('hidden');
+  document.getElementById('message').textContent = 'ربنا يقوّيك ويبارك يومك ويتقبل صلاتك ❤️';
+  document.getElementById('prayerTextCard').classList.add('hidden');
+  showToast('تم تسجيل ' + selectedPrayerName + ' في إنجاز اليوم ✓');
+}
+
+function notPrayed() {
+  let p = getCurrentPrayer();
+  selectedPrayerName = p?.name || 'صلاة باكر';
+  document.getElementById('prayerMessage').classList.remove('hidden');
+  document.getElementById('prayerTextCard').classList.add('hidden');
+  if (!p) {
+    document.getElementById('message').textContent = 'مواعيد الصلوات المجدولة من ٦ ص إلى ١١ م، ويمكنك اختيار أي صلاة بالأسفل.';
+    return;
+  }
+  document.getElementById('message').textContent = 'يلا نصلي الآن: ' + p.name + ' 🙏';
+  document.getElementById('prayerTitle').textContent = p.name;
+  document.getElementById('prayerNowTitle').textContent = p.name;
+}
+
+function completeCurrentPrayer() {
+  markPrayerDoneToday(selectedPrayerName);
+  renderAllPrayersSchedule();
+  document.body.classList.remove('focus-reading');
+  document.getElementById('exitFocusBottomBtn').classList.add('hidden');
+  showToast('تقبّل الله صلاتك! تم تسجيلها في إنجاز اليوم ❤️');
+}
+
+function toggleFocusReading() {
+  const active = document.body.classList.toggle('focus-reading');
+  document.getElementById('focusReadBtn').textContent = active ? '✕ خروج' : '⛶ تركيز';
+  document.getElementById('exitFocusBottomBtn').classList.toggle('hidden', !active);
+}
+
+function changePrayerFont(delta) {
+  currentPrayerFontSize = Math.min(32, Math.max(15, currentPrayerFontSize + delta));
+  localStorage.setItem('prayerFontSize', currentPrayerFontSize);
+  document.getElementById('prayerText').style.fontSize = currentPrayerFontSize + 'px';
+  showToast('حجم الخط: ' + currentPrayerFontSize);
+}
+
+
+const prayerTexts = {
+  "صلاة باكر": `مقدمة كل ساعة
+
+باسم الآب والابن والروح القدس الإله الواحد آمين.
+يا رب ارحم. يا رب ارحم. يا رب بارك. آمين.
+المجد للآب والابن والروح القدس الآن وكل أوان وإلى دهر الدهور آمين.
+
+الصلاة الربانية
+اللهم اجعلنا مستحقين أن نقول بشكر:
+أبانا الذي في السموات. ليتقدس اسمك. ليأت ملكوتك. لتكن مشيئتك. كما في السماء كذلك على الأرض. خبزنا الذي للغد أعطنا اليوم. وأغفر لنا ذنوبنا كما نغفر نحن أيضا للمذنبين إلينا. ولا تدخلنا في تجربة. لكن نجنا من الشرير. بالمسيح يسوع ربنا لأن لك الملك والقوة والمجد إلى الأبد. آمين.
+
+صلاة الشكر
+فلنشكر صانع الخيرات الرحوم الله، أبا ربنا وإلهنا ومخلصنا يسوع المسيح، لأنه سترنا وأعاننا، وحفظنا، وقبلنا إليه وأشفق علينا وعضدنا، وأتى بنا إلى هذه الساعة. هو أيضا فلنسأله أن يحفظنا في هذا اليوم المقدس وكل أيام حياتنا بكل سلام. الضابط الكل الرب إلهنا.
+
+أيها السيد الإله ضابط الكل أبو ربنا وإلهنا ومخلصنا يسوع المسيح، نشكرك على كل حال ومن أجل كل حال، وفى كل حال، لأنك سترتنا، وأعنتنا، وحفظتنا، وقبلتنا إليك، وأشفقت علينا، وعضدتنا، وأتيت بنا إلى هذه الساعة.
+
+من أجل هذا نسأل ونطلب من صلاحك يا محب البشر، امنحنا أن نكمل هذا اليوم المقدس وكل أيام حياتنا بكل سلام مع خوفك. كل حسد، وكل تجربة وكل فعل الشيطان ومؤامرة الناس الأشرار، وقيام الأعداء الخفيين والظاهريين، انزعها عنا وعن سائر شعبك، وعن موضعك المقدس هذا. أما الصالحات والنافعات فارزقنا إياها. لأنك أنت الذي أعطيتنا السلطان أن ندوس الحيات والعقارب وكل قوة العدو. ولا تدخلنا في تجربة، لكن نجنا من الشرير.
+
+بالنعمة والرأفات ومحبة البشر اللواتي لابنك الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله المجد والإكرام والعزة والسجود تليق بك معه مع الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين.
+
+المزمور الخمسون
+ارحمني يا الله كعظيم رحمتك، ومثل كثرة رأفتك تمحو إثمي. اغسلني كثيرا من إثمي ومن خطيتي طهرني، لأني أنا عارف بإثمي وخطيتي أمامي في كل حين. لك وحدك أخطأت، والشر قدامك صنعت. لكي تتبرر في أقوالك. وتغلب إذا حوكمتُ. لأني هاأنذا بالإثم حبل بي، وبالخطايا ولدتني أمي. لأنك هكذا قد أحببت الحق، إذ أوضحت لي غوامض حكمتك ومستوراتها. تنضح على بزوفاك فأطهر، تغسلني فأبيض أكثر من الثلج. تسمعني سرورا وفرحا، فتبتهج عظامي المنسحقة. اصرف وجهك عن خطاياي، وامح كل آثامي. قلبا نقيا اخلق في يا الله، وروحا مستقيما جدده في أحشائي. لا تطرحني من قدام وجهك وروحك القدوس لا تنزعه منى. امنحني بهجة خلاصك، وبروح رئاسي عضدني فأعلم الأثمة طرقك والمنافقون إليك يرجعون، نجني من الدماء يا الله إله خلاصي، فيبتهج لساني بعدلك. يا رب افتح شفتي، فيخبر فمي بتسبيحك. لأنك لو آثرت الذبيحة لكنت الآن أعطي، ولكنك لا تسر بالمحرقات، فالذبيحة لله روح منسحق. القلب المنكسر والمتواضع لا يرذله الله، أنعم يا رب بمسرتك على صهيون، ولتبن أسوار أورشليم. حينئذ تسر بذبائح البر قربانا ومحرقات ويقربون على مذابحك العجول. هلليلويا.
+
+بدء الصلاة (هلم نسجد - البولس - من إيمان الكنيسة):
+هلم نسجد هلم نسأل المسيح إلهنا. هلم نسجد، هلم نطلب من المسيح ملكنا. هلم نسجد، هلم نتضرع إلى المسيح مخلصنا. يا ربنا يسوع المسيح كلمة الله إلهنا، بشفاعة القديسة مريم وجميع قديسيك، احفظنا ولنبدأ بدءا حسنا. ارحمنا كإرادتك إلى الأبد. الليل عبر، نشكرك يا رب ونسأل أن تحفظنا في هذا اليوم بغير خطية وأنقذنا.
+
+البولس من رسالة أفسس (4: 1-5)
+أسألكم أنا الأسير في الرب أن تسلكوا كما يحق للدعوة التي دعيتم إليها، بكل تواضع القلب والوداعة وطول الأناة، محتملين بعضكم بعضا بالمحبة، مسرعين إلى حفظ وحدانية الروح برباط الصلح الكامل لكي تكونوا جسدًا واحدًا وروحًا واحدا، كما دعيتم في رجاء دعوتكم الواحد. ربٍّ واحد. وإيمان واحد. ومعمودية واحدة.
+
+من إيمان الكنيسة
+واحد هو الله أبو كل أحد. واحد هو أيضا ابنه يسوع المسيح الكلمة، الذي تجسد ومات وقام من الأموات في اليوم الثالث وأقامنا معه، واحد هو الروح القدس المعزى الواحد بأقنومه، منبثق من الآب، يطهر كل البرية. يعلمنا أن نسجد للثالوث القدوس بلاهوت واحد وطبيعة واحدة، نسبحه ونباركه إلى الأبد. آمين.
+
+بدء صلاة باكر
+صلاة باكر من النهار المبارك، أقدمها للمسيح ملكي وإلهي، وأرجوه أن يغفر لي خطاياي.
+
+من مزامير معلمنا داود النبي بركاته علينا أمين.
+
+(1) المزمور الأول
+طوبى للرجل الذي لم يسلك في مشورة المنافقين. وفى طريق الخطاة لم يقف، وفى مجلس المستهزئين لم يجلس. لكن في ناموس الرب إرادته، وفى ناموسه يلهج نهارا وليلا. فيكون كالشجرة المغروسة على مجارى المياه التي تعطى ثمرها في حينه. وورقها لا ينتثر، وكل ما يصنع ينجح فيه. ليس كذلك المنافقون، ليس كذلك. لكنهم كالهباء الذي تذريه الريح عن وجه الأرض. فلهذا لا يقوم المنافقون في الدينونة، ولا الخطاة في مجمع الصديقين. لأن الرب يعرف طريق الأبرار، وأما طريق المنافقين فتباد. هلليلويا.
+
+(2) المزمور الثاني
+لماذا ارتجت الأمم، وتفكرت الشعوب في الباطل. قام ملوك الأرض وتآمر الرؤساء معا على الرب وعلى مسيحه قائلين: لنقطع أغلالهما، ولنطرح عنا نيرهما. الساكن في السموات يضحك بهم، والرب يستهزئ بهم. حينئذ يكلمهم بغضبه، وبرجزه يرجفهم. أنا أقمته ملكا على صهيون جبل قدسه، لأكرز بأمر الرب. الرب قال لي: أنت ابني، وأنا اليوم ولدتك. اسألني فأعطيك الأمم ميراثك، وسلطانك إلى أقطار الأرض. لترعاهم بقضيب من حديد. ومثل آنية الفخار تسحقهم.
+فالآن أيها الملوك افهموا، وتأدبوا يا جميع قضاة الأرض اعبدوا الرب بخشية. وهللوا له برعدة. الزموا الأدب لئلا يغضب الرب فتضلوا عن طريق الحق. عندما يتقد غضبه بسرعة، طوبى لجميع المتكلين عليه هلليلويا.
+
+(3) المزمور الثالث
+يا رب لماذا كثر الذين يحزنونني، كثيرون قاموا علي. كثيرون يقولون لنفسي، ليس له خلاص بإلهه. أنت يا رب أنت هو ناصري، مجدي ورافع رأسي. بصوتي إلى الرب صرخت. فاستجاب لي من جبل قدسه.
+أنا اضطجعت ونمت، ثم استيقظت لأن الرب ناصري. فلا أخاف من ربوات الجموع المحيطين بي القائمين على. قم يا رب خلصني يا إلهي، لأنك ضربت كل من يعاديني باطلا. أسنان الخطاة سحقتها. للرب الخلاص وعلى شعبه بركته. هلليلويا.
+
+(4) المزمور الرابع
+إذ دعوتُ استجبتَ لي يا إله بري. في الشدة فرجت عنى. تراءف على يا رب واسمع صلاتي.
+يا بني البشر، حتى متى تثقل قلوبكم؟ لماذا تحبون الباطل وتبتغون الكذب؟ اعلموا أن الرب قد جعل صفيه عجبا. الرب يستجيب لي إذا ما صرخت إليه. اغضبوا ولا تخطئوا، الذي تقولونه في قلوبكم اندموا عليه في مضاجعكم. اذبحوا ذبيحة البر، وتوكلوا على الرب.
+كثيرون يقولون: من يرينا الخيرات؟ قد أضاء علينا نور وجهك يا رب. أعطيت سرورا لقلبي أوفر من الذين كثرت حنطتهم وخمرهم وزيتهم. فبالسلامة أضطجع أيضا وأنام، لأنك أنت وحدك يا رب أسكنتني على الرجاء هلليلويا.
+
+(5) المزمور الخامس
+أنصت يا رب لكلماتي، واسمع صراخي. أصغ إلى صوت طلبتي يا ملكي وإلهي، لأني إليك أصلى. يا رب بالغداة تسمع صوتي، بالغداة أقف أمامك وتراني.
+لأنك إله لا تشاء الإثم، ولا يساكنك من يصنع الشر. ولا يثبت مخالفو الناموس أمام عينيك. يا رب أبغضت جميع فاعلي الإثم، وتهلك كل الناطقين بالكذب. رجل الدماء والغاش يرذله الرب. أما أنا فبكثرة رحمتك أدخل بيتك، وأسجد قدام هيكل قدسك بمخافتك.
+اهدني يا رب ببرك. من أجل أعدائي سهل أمامي طريقك. لأن ليس في أفواههم صدق. باطل هو قلبهم. حنجرتهم قبر مفتوح. وبألسنتهم قد غشوا. فدنهم يا لله. وليسقطوا من جميع مؤامراتهم وككثرة نفاقهم استأصلهم، لأنهم قد أغضبوك يا رب.
+وليفرح جميع المتكلين عليك، إلى الأبد يسرون وتحل فيهم. ويفتخر بك كل الذين يحبون اسمك. لأنك أنت باركت الصديق يا رب. كما بترس المسرة كللتنا. هلليلويا.
+
+(6) المزمور السادس
+يا رب لا تبكتني بغضبك، ولا تؤدبني بسخطك. ارحمني يا رب فإني ضعيف، اشفني يا رب فإن عظامي قد اضطربت ونفسي قد انزعجت جدا. وأنت يا رب فإلي متى؟ عد ونج نفسي، وأحيني من أجل رحمتك. لأنه ليس في الموت من يذكرك ولا في الجحيم من يعترف لك. تعبت في تنهدي. أعوم كل ليلة سريري، وبدموعي أبل فراشي. تعكرت من الغضب عيناي. شاخت من سائر أعدائي.
+ابعدوا عنى يا جميع فاعلي الإثم. لأن الرب قد سمع صوت بكائي. الرب سمع تضرعي، الرب لصلاتي قبل، فليَخزَ وليضطرب جدا جميع أعدائي، وليرتدوا إلى ورائهم بالخزي سريعا جدا. هلليلويا.
+
+(7) المزمور الثامن
+أيها الرب ربنا، ما أعجب اسمك في الأرض كلها! لأنه قد ارتفع عظم جلالك فوق السموات. من أفواه الأطفال والرضعان هيأت سبحا، من أجل أعدائك، لتسكت عدوا ومنتقما.
+لأني أرى السموات أعمال أصابعك. القمر والنجوم أنت أسستها. من هو الإنسان حتى تذكره، أو ابن الإنسان حتى تفتقده؟! أنقصته قليلا عن الملائكة. بالمجد والكرامة توجته، وعلى أعمال يديك أقمته. كل شيء أخضعت تحت قدميه، الغنم والبقر جميعا وأيضا بهائم الحقل، وطيور السماء وأسماك البحر السالكة في البحار. أيها الرب ربنا. ما أعجب اسمك في الأرض كلها. هلليلويا.
+
+(8) المزمور الحادي عشر
+خلصني يا رب فإن البار قد فني، وقد قلت الأمانة من بنى البشر. تكلم كل واحد مع قريبه بالأباطيل. شفاه غاشة في قلوبهم وبقلوبهم تخاطبوا. يستأصل الرب جميع الشفاه الغاشة، واللسانَ الناطق بالعظائم. الذين قالوا: نعظم ألسنتنا شفاهنا معنا، فمن هو رب علينا؟!
+من أجل شقاء المساكين وتنهد البائسين الآن أقوم، يقول الرب، أصنع الخلاص علانية. كلام الرب كلام نقي، فضة محماة مجربة في الأرض، قد صفيت سبعة أضعاف. وأنت يا رب تنجينا وتحفظنا من هذا الجيل وإلى الدهر. المنافقون حولنا يمشون. مثل ارتفاعك أكثرت أعمار بنى البشر. هلليلويا.
+
+(9) المزمور الثاني عشر
+إلى متى يا رب تنساني؟ إلى الانقضاء؟ حتى متى تصرف وجهك عني؟ إلى متى أردد هذه المشورات في نفسي، وهذه الأوجاع في قلبي النهار كله؟ إلى متى يرتفع عدوى علي؟ انظر واستجب لي يا ربي وإلهي. أنر عيني لئلا أنام نوم الموت، لئلا يقول عدوي: إني قد قويت عليه. الذين يحزنونني يتهللون إن أنا زللت. أما أنا فعلى رحمتك توكلت. يبتهج قلبي بخلاصك. أسبح الرب المحسنَ إلي، وأرتل لاسم الرب العلي. هلليلويا.
+
+(10) المزمور الرابع عشر
+يا رب من يسكن في مسكنك، ومن يحل في جبل قدسك؟ السالك بلا عيب والفاعل البر، والمتكلم بالحق في قلبه، الذي لا يغش بلسانه، ولا يصنع بقريبه سوءا، ولا يقبل عارا على جيرانه. فاعل الشر مرذول أمامه، ويمجد الذين يتقون الرب. الذي يحلف لقريبه ولا يغدر به. ولا يعطى فضته بالربا، ولا يقبل الرشوة على الأبرياء. الذي يصنع هذا لا يتزعزع إلى الأبد. هلليلويا.
+
+(11) المزمور الخامس عشر
+احفظني يا رب فإني عليك توكلت. قلت للرب: أنت ربي، ولا تحتاج إلى صلاحي. أظهر عجائبه لقديسيه الذين في أرضه، وصنع فيهم كل مشيئاته. كثرت أمراضهم الذين أسرعوا وراء آخر. لا أجمع مجامعهم من الدماء، ولا أذكر أسماءهم بشفتي. الرب هو نصيب ميراثي وكأسي. أنت الذي ترد إلى ميراثي. حبال المساحة وقعت لي في أرض خصبة، وإن ميراثي لثابت لي.
+أبارك الرب الذي أفهمني. وأيضا إلى الليل تنذرني كليتاي. تقدمت فرأيت الرب أمامي في كل حين، لأنه عن يميني لكي لا أتزعزع. من أجل هذا فرح قلبي وتهلل لساني. وأيضا جسدي يسكن على الرجاء. لأنك لا تترك نفسي في الجحيم. ولا تدع قدوسك يرى فسادا. قد عرفتني سبل الحياة. تملأني فرحا مع وجهك. البهجة في يمينك إلى الانقضاء. هلليلويا.
+
+(12) المزمور الثامن عشر
+السموات تحدث بمجد الله، والفلك يخبر بعمل يديه. يوم إلى يوم يبدي قولا. وليل إلى ليل يظهر علما. لا قول ولا كلام. لا تسمع أصواتهم، في كل الأرض خرج منطقهم. وإلى أقصى المسكونة بلغت أقوالهم. جعل في الشمس مظلته. وهى مثل العريس الخارج من خدره. تتهلل مثل الجبار الذي يسرع في طريقه. من أقصى السماء خروجها، ومنتهاها إلى أقصى السماء ولا شيء يختفي من حرارتها.
+ناموس الرب بلا عيب، يرد النفوس. شهادة الرب صادقة، تعلم الأطفال. فرائض الرب مستقيمة، تفرح القلب. وصية الرب مضيئة، تنير العينين عن بعد. خشية الرب زكية، دائمة إلى أبد الأبد. أحكام الرب أحكام حق وعادلة معا. شهوة قلبه مختارة. أفضل من الذهب والحجر الكثير الثمن، وأحلى من العسل والشهد. عبدك يحفظها، وفى حفظها ثواب عظيم. الهفوات من يشعر بها؟ من الخطايا المستترة يا رب طهرني، ومن الغرباء احفظ عبدك حتى لا يتسلطوا على، فحينئذ أكون بلا عيب، وأتنقى من خطية عظيمة. وتكون جميع أقوال فمي وفكر قلبي مرضية أمامك في كل حين. يا رب أنت معيني ومخلصي. هلليلويا.
+
+(13) المزمور الرابع والعشرون
+إليك يا رب رفعت نفسي، يا إلهي عليك توكلت. فلا تخزني إلى الأبد، ولا تشْمت بي أعدائي. لأن جميع الذين ينتظرونك لا يخزون. ليخز الذين يصنعون الإثم باطلا. أظهر لي يا رب طرقك، وعلمني سبلك. اهدني إلى عدلك وعلمني. لأنك أنت هو الله مخلصي، وإياك انتظرت النهار كله. اذكر يا رب رأفاتك ومراحمك، لأنها ثابتة منذ الأزل. خطايا شبابي وجهالاتي لا تذكر. كرحمتك اذكرني أنت من أجل صلاحك يا رب.
+الرب صالح ومستقيم، لذلك يرشد الذين يخطئون في الطريق. يهدى الودعاء في الحكم، يعلم الودعاء طرقه. جميع طرق الرب رحمة وحق لحافظي عهده وشهاداته. من أجل اسمك يا رب اغفر لي خطيتي لأنها كثيرة. من هو الإنسان الخائف الرب، يرشده في الطريق التي ارتضاها. نفسه في الخيرات تثبت، ونسله يرث الأرض. الرب عز لخائفيه، واسم الرب لأتقيائه. ولهم يعلن عهده. عيناي تنظران إلى الرب في كل حين، لأنه يجتذب من الفخ رجلي.
+انظر إلى وارحمني، لأني ابن وحيد وفقير أنا. أحزان قلبي قد كثرت، أخرجني من شدائدي. انظر إلى ذلي وتعبي. واغفر لي جميع خطاياي. انظر إلى أعدائي فإنهم قد كثروا وأبغضوني ظلما. احفظ نفسي ونجني، لا أخزى لأني عليك توكلت. الذين لا شر فيهم والمستقيمون لصقوا بي، لأني انتظرتك يا رب. يا الله أنقذ إسرائيل من جميع شدائده. هلليلويا.
+
+(14) المزمور السادس والعشرون
+الرب نوري وخلاصي ممن أخاف؟! الرب حصن حياتي ممن أجزع؟! عندما يقترب الأشرار منى ليأكلوا لحمي، مضايقي وأعدائي عثروا وسقطوا. إن يحاربني جيش فلن يخاف قلبي. وإن قام على قتال ففي هذا أنا أطمئن. واحدة سألت من الرب وإياها ألتمس. أن أسكن في بيت الرب كلَّ أيام حياتي. لكي أنظر نعيم الرب، وأتفرس في هيكله المقدس. لأنه أخفاني في خيمته. في يوم شدتي، سترني بستر مظلته. وعلى صخرة رفعني. والآن هوذا قد رفع رأسي على أعدائي. طفت وذبحت في مظلته ذبيحة التهليل، أسبح وأرتل للرب.
+استمع يا رب صوتي الذي به دعوتك. ارحمني واستجب لي فإنه لك قال قلبي: طلبت وجهك، ووجهك يا رب ألتمس. لا تحجب وجهك عنى، ولا تنبذ بغضبك عبدك. كن لي معينا، لا تخذلني ولا ترفضني يا الله مخلصي. فإن أبى وأمي قد تركاني، وأما الرب فقبلني. علمني يا رب طريقك، واهدني في سبيل مستقيم من أجل أعدائي. لا تسلمني إلى أيدي مضايقي، لأنه قد قام على شهود زور، وكذبوا علي ظلما. وأنا أؤمن أنى أعاين خيرات الرب في أرض الأحياء. انتظر الربّ، تقوَّ وليتشدد قلبك وانتظر الرب. هلليلويا.
+
+(15) المزمور الثاني والستون
+يا الله إلهي إليك أبكر، عطشت إليك نفسي. يشتاق إليك جسدي، في أرض مقفرة وموضع غير مسلوك ومكان بلا ماء. هكذا ظهرت لك في القدس، لأرى قوّتك ومجدك. لان رحمتك أفضل من الحياة. شفتاي تسبحانِك. لذلك أباركك في حياتي، وباسمك أرفع يدي. فتشبع نفسي كما من شحم ودسم. بشفاه الابتهاج نبارك اسمك. كنت أذكرك على فراشي، وفى أوقات الأسحار كنت أرتل لك. لأنك صرت لي عونا، وبظل جناحيك أبتهج.
+التحقت نفسي وراءك، ويمينك عضدتني. أما الذين طلبوا نفسي للهلاك، فيدخلون في أسافل الأرض. ويدفعون إلى يد السيف، ويكونون أنصبة للثعالب. أما الملك فيفرح بالله، ويفتخر كل من يحلف به. لأن أفواه المتكلمين بالظلم تُسَدُّ. هلليلويا.
+
+(16) المزمور السادس والستون
+ليتراءف الله علينا ويباركنا، وليظهر وجهه علينا ويرحمنا. لتعرَف في الأرض طريقك، وفى جميع الأمم خلاصك. فلتعترف لك الشعوب يا الله، فلتعترف لك الشعوب كلها. لتفرح الأمم وتبتهج، لأنك تحكم في الشعوب بالاستقامة، وتهدى الأمم في الأرض. فلتعترف لك الشعوب يا الله، فلتعترف لك الشعوب جميعا. الأرض أعطت ثمرتها، فليباركنا الله إلهنا. ليباركنا الله، فلتخشه جميع أقطار الأرض. هلليلويا.
+
+(17) المزمور التاسع والستون
+اللهم التفت إلى معونتي، يا رب أسرع وأعنى. ليَخزَ ويخجل طالبو نفسي، وليرتد إلى خلف ويخجل الذين يبتغون لي الشر. وليرجع بالخزي سريعا القائلون لي: نِعِمَّا نِعِمَّا. وليبتهج ويفرح بك جميع الذين يلتمسونك، وليقل في كل حين محبو خلاصك: فليتعظم الرب. وأما أنا فمسكين وفقير، اللهم أعنى. أنت معيني ومخلصي يا رب فلا تبطئ. هلليلويا.
+
+(18) المزمور المائة والثاني عشر
+سبحوا الرب أيها الفتيان، سبحوا اسم الرب. ليكن اسم الرب مباركا من الآن وإلى الأبد. من مشارق الشمس إلى مغاربها باركوا اسم الرب. الرب عالٍ على كل الأمم، فوق السموات مجده. من مثل الرب إلهنا؟! الساكن في الأعالي، الناظِر إلى المتواضعين في السماء وعلى الأرض. المقيم المسكين من التراب، الرافع البائس من المِزْبَلة لكي يُجلسه مع رؤساء شعبه. الذي يجعل العاقرَ ساكنة في بيت، أم أولادٍ فرحة. هلليلويا.
+
+(19) المزمور المائة والثاني والأربعون
+يا رب اسمع صلاتي. أنصت إلى طلبتي بحقك. استجب لي بعدلك. ولا تدخل في المحاكمة مع عبدك، فإنه لن يتزكى قدامك كل حي. لأن العدو قد اضطهد نفسي، وأذل في الأرض حياتي. أجلسَني في الظلمات مثل الموتى منذ الدهر، أضجر في روحي، اضطرب في قلبي. تذكرت الأيام الأولى ولهجت في كل أعمالك، وفى صنائع يديك كنت أتأمل. بسطت إليك يدي، صارت نفسي لك مثل أرض بلا ماء.
+استجب لي يا رب عاجلا، فقد فنيت روحي. لا تحجب وجهك عني، فأشابه الهابطين في الجب. فلأسمع في الغدوات رحمتك، فإني عليك توكلت. عرفني يا رب الطريق التي أسلك فيها، لأني إليك رفعت نفسي. أنقذني من أعدائي يا رب، فإني لجأت إليك. علمني أن أصنع مشيئتك، لأنك أنت هو إلهي. روحك القدوس فليهدني إلى الاستقامة، من أجل اسمك يا رب تحييني. بحقك تخرج من الشدة نفسي، وبرحمتك تستأصل أعدائي. وتهلك جميع مضايقي نفسي، لأني أنا هو عبدك أنا. هلليلويا.
+
+(إنجيل يوحنا 1: 1-17)
+من إنجيل معلمنا يوحنا البشير بركاته علينا أمين.
+في البدء كان الكلمة، والكلمة كان عندَ الله. وكان الكلمة الله، هذا كان في البدء عند الله. كل شيء به كان، وبغيره لم يكن شيء مما كان. فيه كانت الحياة، والحياة كانت نورَ الناس، والنور أضاء في الظلمة، والظلمة لم تدركه.
+كان إنسان مرسل من الله اسمه يوحنا، هذا جاء للشهادة ليشهد للنور ليؤمن الكل بواسطته. لم يكن هو النور بل ليشهد للنور، كان النورُ الحقيقي الذي ينير كل إنسان آتيا إلى العالم. كان في العالم، وكُوِّنَ العالم به، ولم يعرفه العالم. إلى خاصته جاء، وخاصته لم تقبله. وأما الذين قبلوه فأعطاهم سلطانًا أن يصيروا أبناء الله، الذين يؤمنون باسمه، الذين ولدوا ليس من دم، ولا من مشيئة جسد، ولا من مشيئة رجل، لكن من الله ولدوا.
+والكلمة صار جسدًا وحل بيننا ورأينا مجده مثل مجد ابن وحيد لأبيه مملوءًا نعمة وحقًا. يوحنا شهد له وصرخ قائلًا: هذا هو الذي قلت عنه إن الذي يأتي بعدى كان قبلي، لأنه كان أقدم منى. ونحن جميعا أخذنا من ملئه، ونعمة عوضًا عن نعمة. لأن الناموس بموسى أعطى. أما النعمة والحق فبيسوع المسيح صارا. والمجد لله دائمًا أبديًا أمين.
+
+القطع
+أيها النور الحقيقي الذي يضئ لكل إنسان آت إلى العالم، أتيت إلى العالم بمحبتك للبشر، وكل الخليقة تهللت بمجيئك. خلصت أبانا آدم من الغواية، وعتقت أمنا حواء من طلقات الموت، وأعطيتنا روح البنوة، نسبحك ونباركك قائلين: (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+إذا ما دخل إلينا وقت الصباح أيها المسيح إلهنا النور الحقيقي، فلتشرق فينا الحواس المضيئة والأفكار النورانية. ولا تغطينا ظلمة الآلام، لكي نسبحك عقليا مع داود قائلين: "سبقت عيناي وقت السحر لأتلو في جميع أقوالك". اسمع أصواتنا كعظيم رحمتك، ونجنا أيها الرب إلهنا بتحننك. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+أنت هي أم النور المكرمة، من مشارق الشمس إلى مغاربها يقدمون لك تمجيدات يا والدة الإله السماء الثانية، لأنك أنت هي الزهرة النيرة غير المتغيرة والأم الباقية عذراء، لأن الآب اختارك، والروح القدس ظللك، والابن تنازل وتجسد منك. فاسأليه أن يعطى الخلاص للعالم الذي خلقه، وأن ينجيَّه من التجارب. نسبحه تسبيحا جديدا ونباركه الآن وكل أوان وإلى الأبد. أمين.
+
+تسبحة الملائكة
+فلنسبح مع الملائكة قائلين: المجد لله في الأعالي وعلى الأرض السلام وفى الناس المسرة. نسبحك. نباركك. نخدمك. نسجد لك. نعترف لك. ننطق بمجدك. نشكرك من أجل عظم مجدك، أيها الرب المالك على السموات، الله الآب ضابط الكل، والرب الابن الواحد الوحيد يسوع المسيح، والروح القدس.
+أيها الرب الإله، حمل الله، ابن الآب، رافع خطية العالم، ارحمنا. يا حامل خطية العالم، اقبل طلباتنا إليك. أيها الجالس عن يمين أبيه، ارحمنا. أنت وحدك القدوس. أنت وحدك العالي يا ربى يسوع المسيح والروح القدس. مجدا لله الآب أمين.
+أباركك كل يوم، وأسبح اسمك القدوس إلى الأبد. وإلى أبد الأبد. أمين. منذ الليل روحي تبكر إليك يا إلهي، لأن أوامرك هي نور على الأرض. كنت أتلو في طرقك، لأنك صرت لي معينا. باكرا يا رب تسمع صوتي، بالغداة أقف أمامك وتراني.
+
+الثلاث تقديسات
+قدوس الله، قدوس القوى، قدوس الحي الذي لا يموت، الذي ولد من العذراء، ارحمنا. قدوس الله، قدوس القوى، قدوس الحي الذي لا يموت، الذي صلب عنا، ارحمنا. قدوس الله، قدوس القوى، قدوس الحي الذي لا يموت، الذي قام من الأموات وصعد إلى السموات، ارحمنا. المجد للآب والابن والروح القدس، الآن وكل أوان وإلى دهر الدهور. أمين. أيها الثالوث القدوس ارحمنا. أيها الثالوث القدوس ارحمنا. أيها الثالوث القدوس ارحمنا.
+يا رب اغفر لنا خطايانا. يا رب اغفر لنا آثامنا. يا رب اغفر لنا زلاتنا. يا رب افتقد مرضى شعبك، اشفهم من أجل اسمك القدوس. آباؤنا وإخوتنا الذين رقدوا، يا رب نيح نفوسهم. يا من هو بلا خطية، يا رب ارحمنا. يا من بلا خطية، يا رب أعنا، واقبل طلباتنا إليك. لأن لك المجد والعزة والتقديس المثلث. يا رب ارحم. يا رب ارحم يا رب بارك. أمين.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات....
+
+السلام لك
+السلام لك. نسألك أيتها القديسة الممتلئة مجدا العذراء كل حين، والدة الإله أم المسيح، أصعدي صلواتنا إلى ابنك الحبيب ليغفر لنا خطايانا.
+السلام للتي ولدت لنا النور الحقيقي المسيح إلهنا، العذراء القديسة، اسألي الرب عنا، ليصنع رحمة مع نفوسنا، ويغفر لنا خطايانا.
+أيتها العذراء مريم والدة الإله، القديسة الشفيعة الأمينة لجنس البشرية، اشفعي فينا أمام المسيح الذي ولدته لكي ينعم علينا بغفران خطايانا.
+السلام لك أيتها العذراء الملكة الحقيقية، السلام لفخر جنسنا، ولدت لنا عمانوئيل. نسألك: اذكرينا، أيتها الشفيعة المؤتمنة، أمام ربنا يسوع المسيح، ليغفر لنا خطايانا.
+
+بدء قانون الإيمان
+نعظمك يا أم النور الحقيقي، ونمجدك أيتها العذراء القديسة، والدة الإله، لأنك ولدت لنا مخلص العالم، أتى وخلص نفوسنا.
+المجد لكَ يا سيدنا وملكنا المسيح، فخر الرسل، إكليل الشهداء تهليل الصديقين، ثبات الكنائس، غفران الخطايا.
+نبشر بالثالوث القدوس، لاهوت واحد، نسجد له ونمجده. يا رب ارحم. يا رب ارحم. يا رب بارك. أمين.
+
+قانون الإيمان المقدس الأرثوذكسي
+بالحقيقة نؤمن بإله واحد، الله الآب، ضابط الكل، خالق السماء والأرض، ما يُرَى وما لا يرى.
+نؤمن برب واحد يسوع المسيح، ابن الله الوحيد، المولود من الآب قبل كل الدهور، نور من نور، إله حق من إله حق، مولود غير مخلوق، مساو للآب في الجوهر، الذي به كان كل شيء. هذا الذي من أجلنا نحن البشر، ومن أجل خلاصنا، نزل من السماء، وتجسد من الروح القدس ومن مريم العذراء، وتأنس. وصلب عنا على عهد بيلاطس البنطي. وتألم وقبر وقام من بين الأموات في اليوم الثالث كما في الكتب، وصعد إلى السموات، وجلس عن يمين أبيه، وأيضا يأتي في مجده ليدين الأحياء والأموات، الذي ليس لملكه انقضاء.
+نعم نؤمن بالروح القدس، الرب المحيى المنبثق من الآب. نسجد له ونمجده مع الآب والابن، الناطق في الأنبياء.
+وبكنيسة واحدة مقدسة جامعة رسولية.
+ونعترف بمعمودية واحدة لمغفرة الخطايا.
+وننتظر قيامة الأموات وحياة الدهر الآتي. أمين.
+
+كيرياليسون (يا رب ارحم) 41 مرة
+
+قدوس قدوس قدوس
+قدوس، قدوس، قدوس، رب الصباؤوت. السماء والأرض مملوءتان من مجدك وكرامتك. ارحمنا يا الله الآب ضابط الكل. أيها الثالوث القدوس ارحمنا. أيها الرب إله القوات كن معنا، لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك.
+حل واغفر واصفح لنا يا الله عن سيئاتنا، التي صنعناها بإرادتنا والتي صنعناها بغير إرادتنا، التي فعلناها بمعرفة والتي فعلناها بغير معرفة، الخفية والظاهرة. يا رب اغفرها لنا، من أجل اسمك القدوس الذي دعي علينا. كرحمتك يا رب وليس كخطايانا.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات..
+
+التحليل
+أيها الرب إله القوات، الكائن قبل الدهور والدائم إلى الأبد، الذي خلق الشمس لضياء النهار، والليل راحة لكل البشر، نشكرك يا ملك الدهور لأنك أجزتنا هذا الليل بسلام وأتيت بنا إلى مبدأ النهار.
+من أجل هذا نسأل يا ملكنا ملك الدهور، ليشرق لنا نور وجهك، وليضيء علينا نور علمك الإلهي. واجعلنا يا سيدنا أن نكون بنى النور وبني النهار، لكي نجوز هذا اليوم ببر وطهارة وتدبير حسن، لنكمل بقية أيام حياتنا بلا عثرة. بالنعمة والرأفة ومحبة البشر اللواتي لابنك الوحيد يسوع المسيح، وموهبة روحك القدوس. الآن وكل أوان وإلى الأبد. أمين.
+
+تحليل آخر
+أيها الباعث النور فينطلق، المشرق شمسه على الأبرار والأشرار، الذي صنع النور الذي يضئ على المسكونة، أنر عقولنا وقلوبنا وأفهامنا يا سيد الكل. هب لنا في هذا اليوم الحاضر أن نرضيك فيه. واحرسنا من كل شيء رديء ومن كل خطيئة، ومن كل قوة مضادة بالمسيح يسوع ربنا. هذا الذي أنت مبارك معه مع الروح القدس المحيى المساوي لك، الآن وكل أوان وإلى دهر الدهور. أمين.
+
+طلبة تصلى آخر كل ساعة
+ارحمنا يا الله ثم ارحمنا. يا من في كل وقت وكل ساعة، في السماء وعلى الأرض، مسجود له وممجد. المسيح إلهنا الصالح، الطويل الروح، الكثير الرحمة، الجزيل التحنن، الذي يحب الصديقين ويرحم الخطاة الذين أولهم أنا. الذي لا يشاء موت الخاطئ مثل ما يرجع ويحيا. الداعي الكل إلى الخلاص لأجل الموعد بالخيرات المنتظرة.
+يا رب اقبل منا في هذه الساعة وكل ساعة طلباتنا. سهل حياتنا، وأرشدنا إلى العمل بوصاياك. قدس أرواحنا. طهر أجسامنا. قوم أفكارنا. نق نياتنا. اشف أمراضنا واغفر خطايانا. ونجنا من كل حزن رديء ووجع قلب. أحطنا بملائكتك القديسين، لكي نكون بمعسكرهم محفوظين ومرشدين، لنصل إلى اتحاد الإيمان وإلى معرفة مجدك غير المحسوس وغير المحدود، فإنك مبارك إلى الأبد. أمين.
+اللهم اجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات...`,
+
+  "صلاة الساعة الثالثة": `مقدمة كل ساعة
+
+باسم الآب والابن والروح القدس الإله الواحد آمين.
+يا رب ارحم. يا رب ارحم. يا رب بارك. آمين.
+المجد للآب والابن والروح القدس الآن وكل أوان وإلى دهر الدهور آمين.
+
+الصلاة الربانية
+اللهم اجعلنا مستحقين أن نقول بشكر:
+أبانا الذي في السموات. ليتقدس اسمك. ليأت ملكوتك. لتكن مشيئتك. كما في السماء كذلك على الأرض. خبزنا الذي للغد أعطنا اليوم. وأغفر لنا ذنوبنا كما نغفر نحن أيضا للمذنبين إلينا. ولا تدخلنا في تجربة. لكن نجنا من الشرير. بالمسيح يسوع ربنا لأن لك الملك والقوة والمجد إلى الأبد. آمين.
+
+صلاة الشكر
+فلنشكر صانع الخيرات الرحوم الله، أبا ربنا وإلهنا ومخلصنا يسوع المسيح، لأنه سترنا وأعاننا، وحفظنا، وقبلنا إليه وأشفق علينا وعضدنا، وأتى بنا إلى هذه الساعة. هو أيضا فلنسأله أن يحفظنا في هذا اليوم المقدس وكل أيام حياتنا بكل سلام. الضابط الكل الرب إلهنا.
+أيها السيد الإله ضابط الكل أبو ربنا وإلهنا ومخلصنا يسوع المسيح، نشكرك على كل حال ومن أجل كل حال، وفى كل حال، لأنك سترتنا، وأعنتنا، وحفظتنا، وقبلتنا إليك، وأشفقت علينا، وعضدتنا، وأتيت بنا إلى هذه الساعة.
+من أجل هذا نسأل ونطلب من صلاحك يا محب البشر، امنحنا أن نكمل هذا اليوم المقدس وكل أيام حياتنا بكل سلام مع خوفك. كل حسد، وكل تجربة وكل فعل الشيطان ومؤامرة الناس الأشرار، وقيام الأعداء الخفيين والظاهريين، انزعها عنا وعن سائر شعبك، وعن موضعك المقدس هذا. أما الصالحات والنافعات فارزقنا إياها. لأنك أنت الذي أعطيتنا السلطان أن ندوس الحيات والعقارب وكل قوة العدو. ولا تدخلنا في تجربة، لكن نجنا من الشرير.
+بالنعمة والرأفات ومحبة البشر اللواتي لابنك الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله المجد والإكرام والعزة والسجود تليق بك معه مع الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين.
+
+المزمور الخمسون
+ارحمني يا الله كعظيم رحمتك، ومثل كثرة رأفتك تمحو إثمي. اغسلني كثيرا من إثمي ومن خطيتي طهرني، لأني أنا عارف بإثمي وخطيتي أمامي في كل حين. لك وحدك أخطأت، والشر قدامك صنعت. لكي تتبرر في أقوالك. وتغلب إذا حوكمتُ. لأني هاأنذا بالإثم حبل بي، وبالخطايا ولدتني أمي. لأنك هكذا قد أحببت الحق، إذ أوضحت لي غوامض حكمتك ومستوراتها. تنضح على بزوفاك فأطهر، تغسلني فأبيض أكثر من الثلج. تسمعني سرورا وفرحا، فتبتهج عظامي المنسحقة. اصرف وجهك عن خطاياي، وامح كل آثامي. قلبا نقيا اخلق في يا الله، وروحا مستقيما جدده في أحشائي. لا تطرحني من قدام وجهك وروحك القدوس لا تنزعه منى. امنحني بهجة خلاصك، وبروح رئاسي عضدني فأعلم الأثمة طرقك والمنافقون إليك يرجعون، نجني من الدماء يا الله إله خلاصي، فيبتهج لساني بعدلك. يا رب افتح شفتي، فيخبر فمي بتسبيحك. لأنك لو آثرت الذبيحة لكنت الآن أعطي، ولكنك لا تسر بالمحرقات، فالذبيحة لله روح منسحق. القلب المنكسر والمتواضع لا يرذله الله، أنعم يا رب بمسرتك على صهيون، ولتبن أسوار أورشليم. حينئذ تسر بذبائح البر قربانا ومحرقات ويقربون على مذابحك العجول. هلليلويا.
+
+بدء الصلاة
+تسبحة الساعة الثالثة من النهار المبارك، أقدمها للمسيح ملكي وإلهى، وأرجوه أن يغفر لي خطاياي.
+
+(1) المزمور التاسع عشر
+يستجيب لك الرب في يوم شدتك، ينصرك اسم إله يعقوب. يرسل لك عونا من قدسه، ومن صهيون يعضدك. يذكر جميع ذبائحك، ويستسمن محرقاتك. يعطيك الرب حسب قلبك، ويتمم كل مشورتك. نعترف لك يا رب بخلاصك، وباسم إلهنا ننمو. يكمل الرب كل سؤالك. الآن علمت أن الرب قد خلص مسيحه، واستجاب له من سماء قدسه بجبروت خلاص يمينه. هؤلاء بمركبات وهؤلاء بخيل، ونحن باسم الرب إلهنا ننمو. هم عثروا وسقطوا، ونحن قمنا وانتصبنا. يا رب خلص مَلِكك واستجب لنا يوم ندعوك. هلليلويا.
+
+(2) المزمور الثاني والعشرون
+الرب يرعاني فلا يعوزني شيء. في مراع خضر يسكنني، إلى ماء الراحة يوردني. يرد نفسي. يهدني إلى سبل البر من أجل اسمه. إن سلكت في وسط ظلال الموت فلا أخاف شرا، لأنك أنت معي. عصاك وعكازك هما يعزيانني. هيأت قدامى مائدة تجاه مضايقي. مسحت بالزيت رأسي، وكأسك روتني بقوة. ورحمتك تدركني جميع أيام حياتي، ومسكني في بيت الرب إلى مدى الأيام. هلليلويا.
+
+(3) المزمور الثالث والعشرون
+للرب الأرض وملؤها، المسكونة وجميع الساكنين فيها. هو على البحار أسسها، وعلى الأنهار هيأها. من يصعد إلى جبل الرب، أو من يقوم في موضع قدسه؟ الطاهر اليدين، النقي القلب. الذي لم يحمل نفسه إلى الباطل ولم يحلف بالغش. هذا ينال بركة من الرب، ورحمة من الله مخلصه، هذا هو جيل الذين يطلبون الرب ويبتغون وجه إله يعقوب.
+ارفعوا أيها الرؤساء أبوابكم، وارتفعي أيتها الأبواب الدهرية، فيدخل ملك المجد. من هو هذا ملك المجد؟ الرب العزيز القدير، الرب القوى في الحروب. ارفعوا أيها الرؤساء أبوابكم، وارتفعي أيتها الأبواب الدهرية، فيدخل ملك المجد. من هو هذا ملك المجد؟ رب القوات، هذا هو ملك المجد. هلليلويا.
+
+(4) المزمور الخامس والعشرون
+احكم لي يا رب فإني بدعتي سلكت، وعلى الرب توكلت فلا أضعف. اختبرني يا رب وجربنى، نقِّ قلبي وكليتي. لأن رحمتك أمام عيني، وقد ارتضيت بحقك. لم أجلس مع محفل باطل، ومع مخالفي الناموس لم أدخل. أبغضتُ مجمع الأشرار، ومع المنافقين لم أجلس. أغسل يدي بالنقاوة، وأطوف بمذبحك يا رب. لأسَمِّع صوت تسبيحك، وأنطق بجميع عجائبك. يا رب أحببت جمال بيتك، وموضع مسكن مجدك. فلا تهلك مع المنافقين نفسي، ولا مع رجال الدماء حياتي. الذين في أيديهم الإثم، ويمينهم امتلأت رشوة. أما أنا فبدعتي سلكت. أنقذني وارحمني لأن رجلي وقفت في الاستقامة. في الجماعات أباركك يا رب. هلليلويا.
+
+(5) المزمور الثامن والعشرون
+قدموا للرب يا أبناء الله. قدموا للرب أبناء الكباش. قدموا للرب مجدا وكرامة. قدموا للرب مجدا لاسمه. اسجدوا للرب في دار قدسه.
+صوت الرب على المياه. إله المجد أرعدَ. الرب على المياه الكثيرة. صوت الرب بقوة. صوت الرب بجلال عظيم. صوت الرب يحطم الأرز. الرب يكسر أرز لبنان ويسحقها مثل عجلٍ، لبنان، وسِريون، مثل ابن وحيد القرن. صوت الرب يقطع لهيب النار. صوت الرب يزلزل القفر. الرب يزلزل برية قادش. صوت الرب يولد الأيائل ويكشف الغابات. وفى هيكله المقدس كل واحد ينطق بالمجد. الرب يسكن في الطوفان، الرب يجلس ملكا إلى الأبد. الرب يعطى شعبه قوة، الرب يبارك شعبه بالسلام. هلليلويا.
+
+(6) المزمور التاسع والعشرون
+أعظمك يا رب لأنك احتضنتني، ولم تشمت بي أعدائي. أيها الرب إلهي، صرخت إليك فشفيتني. يا رب أصعدتَ من الجحيم نفسي، وخلصتني من الهابطين في الجب.
+رتلوا للرب يا جميع قديسيه، واعترفوا لذكر قدسه. لأن سخطا في غضبه، وحياة في رضاه. في العشاء يحل البكاء، وفى الصباح السرور.
+أنا قلت في نعيمي لا أتزعزع إلى الدهر، يا رب بمسرتك أعطيتَ جمالي قوة. صرفت وجهك عنى، فصرتُ قلقا. إليك يا رب أصرخ، وإلى إلهي أتضرع. أية منفعة من دمى إذا هبطتُ إلى الجحيم؟ هل يعترف لك التراب أو يخبر بحقك؟ سمع الرب فرحمني، الرب صار لي عونا. حولت نوحي إلى فرح لي، مزقت مسحي ومنطقتني سرورا. لكي ترتل لك نفسي ولا يحزن قلبي. أيها الرب إلهي إلى الأبد أعترف لك. هلليلويا.
+
+(7) المزمور الثالث والثلاثون
+أبارك الرب في كل وقت، وفى كل حين تسبحته في فمي، بالرب تفتخر نفسي، يسمع الودعاء فيفرحون. عظموا الرب معي، لنرفع اسمه جميعا. طلبتُ إلى الرب فاستجاب لي، ومن جميع مخاوفي نجاني. تقدموا إليه واستنيروا، ووجوهكم لا تخزى. هذا المسكين صرخ فاستمعه الرب، ومن جميع ضيقاته خلصه. يعسكر ملاك الرب حول كل خائفيه وينجيهم. ذوقوا وانظروا ما أطيبَ الربَ! طوبى للإنسان المتكل عليه. اتقوا الرب يا جميع قديسيه، فإن الذين يتقونه لا يعوزهم شيء. الأغنياء افتقروا وجاعوا، أما الذين يبتغون الرب فلا يعوزهم أي خير.
+هلم أيها البنون استمعوا لي، فأعلمكم مخافة الرب. من هو الإنسان الذي يهوى الحياة، ويحب أن يرى أياما صالحة؟ صن لسانك عن الشر، وشفتيك عن النطق بالغش. حد عن الشر واصنع الخير، اطلب السلامة واتبعها. فإن عيني الرب على الصديقين، وأذنيه مصغيتان إلى طلبتهم. وجْه الرب ضد صانعي الشر، ليمحو من الأرض ذكرهم. الصديقون صرخوا والرب استجاب لهم، ومن جميع شدائدهم نجاهم.
+قريب هو الرب من منسحقي القلب، ويخلص المتواضعين بالروح. كثيرة هي أحزان الصديقين، ومن جميعها ينجيهم الرب. يحفظ الرب جميع عظامهم، وواحدة منها لا تنكسر. يموت الخطاة بشرهم، ومبغضو الصديق يندمون. الرب ينقذ نفوس عبيده، ولا يندم جميع المتكلين عليه. هلليلويا.
+
+(8) المزمور الأربعون
+طوبى لمن يتعطف على المسكين، في يوم الشر ينجيه الرب. الرب يحفظه ويحييه، ويجعله في الأرض مغبوطا، ولا يسلمه لأيدي أعدائه. الرب يعينه على سرير وجعه، إنك رتبت مضجعه كله في مرضه. أنا قلت يا رب ارحمني، اشف نفسي لأني قد أخطأتُ إليك. أعدائي تقوّلوا على شرا: متى يموت ويباد اسمه؟ الذي دخل ليراني كان يتكلم بالرياء، وقلبه يضمر له شرا، ثم كان يخرج خارجا ويتكلم علىّ. تهامس على جميع أعدائي، وتشاوروا على بالسوء. وكلاما مخالفا للناموس رتبوا علىّ، قالوا: "ألا يعود الراقد أن يقوم؟" حتى إنسان سلامتي الذي وثقت به، الذي أكل خبزي رفع علىّ عقبه.
+وأنت يا رب ارحمني وأقمني فأجازيهم. بهذا علمت أنك هويتني، لأن عدوي لن يسر بي. أما أنا فمن أجل دعتي قبلتني، وثبتني أمامك إلى الأبد. مبارك الرب إله إسرائيل، من الأزل وإلى الأبد يكون. هلليلويا.
+
+(9) المزمور الثاني والأربعون
+احكم لي يا رب وانتقم لمظلمتي، من أمة غير بارة. ومن إنسان ظالم وغاش نجني، لأنك أنت هو إلهي وقوتي. لماذا أقصيتني؟ ولماذا أسلك كئيبا من مضايقة عدوي؟ أرسل نورك وحقك، فإنهما يهديانني ويصعدانني إلى جبلك المقدس وإلى مسكنك. فأدخل إلى مذبح الله، تجاه وجه الله الذي يفرح شبابي. أعترف لك بالقيثارة يا الله إلهي. لماذا أنت حزينة يا نفسي، ولماذا تزعجينني؟ توكلي على الله فإني أعترف له، خلاص وجهي هو إلهي. هلليلويا.
+
+(10) المزمور الرابع والأربعون
+فاض قلبي بكلام صالح. إني أخبر الملكَ بأفعالي، لساني قلمُ كاتبٍ ماهر. إنك أبرع جمالا من بنى البشر. وقد انسكبت النعمة على شفتيك، فلذلك باركك الله إلى الدهر. تقلد سيفك على فخدك أيها القوى جلالك وجمالك. استله وانجح واملك من أجل الحق والدعة والعدل، وتهديك بالعجب يمينك. نبلك مسنونة في قلب أعداء الملك أيها الجبار، الشعوب تحتك يسقطون.
+كرسيك يا الله إلى دهر الدهر، قضيب الاستقامة هو قضيب ملكك. لأنك أحببتَ البر وأبغضتَ الإثم. من أجل هذا مسحك الله إلهك بزيت البهجة أفضلَ من رفقائك. المر والميعة والسليخة طيب ثيابك. من قصور العاج التي أبهجتك. بنات الملوك في تكريمك. قامت الملكة عن يمينك، مشتملة بثوب موشى بالذهب، مزينة بأنواع كثيرة.
+اسمعي يا ابنتي وانظري وأميلي أذنك، وانسَيْ شعبك وبيت أبيك. فإن الملكَ قد اشتهى حسنك، لأنه هو ربك وله تسجدين. وله تسجد بنات صورَ بالهدايا، ويترجّى وجهَه أغنياءُ شعب الأرض.
+كل مجد ابنة الملك من داخل، مشتملة بأطراف موشاة بالذهب، مزينة بأشكال كثيرة. تدخُل إلى الملك عذارى في إثرها، جميع قريباتها إليه يُقدَّمْن. يَبْلغن بفرح وابتهاج، يَدخُلن إلى هيكل الملك. ويكون لك أبناءٌ عوضا عن آبائك، تقيمهم رؤساء على سائر الأرض، ويذكرون اسمك جيلا بعد جيل. من أجل ذلك تعترف لك الشعوب يا الله إلى الدهر، وإلى دهر الدهور. هلليلويا.
+
+(11) المزمور الخامس والأربعون
+إلهنا ملجأنا وقوتنا، ومعيننا في شدائدنا التي أصابتنا جدا. لذلك لا نخشى إذا تزعزعت الأرض، وانقلبت الجبال إلى قلب البحار. تعج المياه وتجيش، وتتزعزع الجبال بعزته. مجارى الأنهار تفرح مدينة الله. لقد قدس العلي مسكنه، والله في وسطها فلن تتزعزع. يعين الله وجهها. اضطربت الأمم، وماجت الممالك. أبدى صوته، فتزلزلت الأرض. الرب إله القوات معنا، ناصرنا هو إله يعقوب.
+هلم فانظروا أعمال الرب، التي جعلها آيات على الأرض. الذي ينزع الحروب من أقاصي الأرض. يسحق قسيهم ويكسر سلاحهم، ويحرق أتراسهم بالنار. ثابروا واعلموا أنى أنا هو الله، أرتفع بين الأمم وأتعالى في الأرض. الرب إله القوات معنا، ناصرنا هو إله يعقوب. هلليلويا.
+
+(12) المزمور السادس والأربعون
+يا جميع الأمم صفقوا بأيديكم، هللوا لله بصوت الابتهاج. لأن الرب عال ومرهوب، ملك كبير على كافة الأرض. أخضع الشعوب لنا، والأمم تحت أقدامنا، اختارنا ميراثا له، جمال يعقوب الذي أحبه.
+صعد الله بتهليل، والرب بصوت البوق. رتلوا لإلهنا رتلوا، رتلوا لمليكنا رتلوا، لأن الرب هو ملك الأرض كلها. رتلوا بفهم لأن الرب قد ملك على جميع الأمم. الله جلس على كرسيه المقدس. رؤساء الشعوب اجتمعوا مع إله إبراهيم، لأن أعزاء الله قد ارتفعوا في الأرض جدا. هلليلويا.
+
+(إنجيل يوحنا 14: 26-15: 3)
+متى جاء المعزى الروح القدس الذي سيرسله الآب باسمي، فهو يعلمكم كل شيء ويذكركم بكل ما قلته لكم. سلامي أترك لكم. سلامي أنا أعطيكم. ليس كما يعطى العالمُ أعطيكم. لا تضطرب قلوبكم ولا تجزع. سمعتم أنى قلت لكم إني أمضى ثم آتى إليكم. لو كنتم تحبونني لكنتم تفرحون لأني أمضى إلى الآب، لأن أبى أعظمُ منى. وقد قلتُ لكم الآن قبل أن يكون، حتى متى كان تؤمنون. لست أكلمكم كلاما كثيرا بعد، لأن رئيس هذا العالم آتٍ وليس له في شيءٌ. لكن لكي يعلمَ العالمُ أنني أحب أبى، وكما أوصاني أبى هكذا أفعل، قوموا ننطلق من ههنا.
+أنا هو الكرمة الحقيقية وأبى الكرام. كل غصن فيّ لا يأتي بثمر يقطعه. وكل ما يأتي بثمر ينقيه ليأتي بثمر أكثر. وأنتم من قبْل أنقياءُ من أجل الكلام الذي كلمتكم به. اثبتوا فيَّ وأنا أيضا فيكم. (والمجد لله دائمًا).
+
+القطع
+روحك القدوس يا رب الذي أرسلته على تلاميذك القديسين ورسلك المكرمين في الساعة الثالثة، هذا لا تنزعه منا أيها الصالح، لكن جدده في أحشائنا. قلبا نقيا اخلق فيَّ يا الله، وروحا مستقيما جدد في أحشائي. لا تطرحني من قدام وجهك، وروحك القدوس لا تنزعه منى. (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+أيها الرب الذي أرسلتَ روح قدسك على تلاميذك القديسين ورسلك المكرمين في الساعة الثالثة، هذا لا تنزعه منا أيها الصالح. لكن نسألك أن تجدده في أحشائنا، يا ربنا يسوع المسيح ابن الله الكلمة، روحًا مستقيمًا ومحييًا، روح النبوءة والعفة، روح القداسة والعدالة والسلطة، أيها القادر على كل شيء، لأنك أنت هو ضياء نفوسنا. يا من يضئ لكل إنسان آت إلى العالم، ارحمنا. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+يا والدة الإله أنت هي الكرمة الحقيقية الحاملة عنقود الحياة، نسألك أيتها المملوءة نعمة، مع الرسل، من أجل خلاص نفوسنا. مبارك الرب إلهنا. مبارك الرب يوما فيوما، يهيئ طريقنا لأنه إله خلاصنا (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+أيها الملك السمائي المعزى، روح الحق، الحاضر في كل مكان والمالئ الكل، كنز الصالحات، ومعطى الحياة، هلم تفضل وحل فينا، وطهرنا من كل دنس أيها الصالح، وخلص نفوسنا. (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+كما كنت مع تلاميذك أيها المخلص وأعطيتهم السلام، هلم أيضا كن معنا وامنحنا سلامك وخلصنا ونج نفوسنا. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+إذا ما وقفنا في هيكلك المقدس نحسب كالقيام في السماء. يا والدة الإله، أنت هي باب السماء، افتحي لنا باب الرحمة.
+
+كيرياليسون (يا رب ارحم) 41 مرة
+
+قدوس قدوس قدوس
+قدوس، قدوس، قدوس، رب الصباؤوت. السماء والأرض مملوءتان من مجدك وكرامتك. ارحمنا يا الله الآب ضابط الكل. أيها الثالوث القدوس ارحمنا. أيها الرب إله القوات كن معنا، لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك.
+حل واغفر واصفح لنا يا الله عن سيئاتنا، التي صنعناها بإرادتنا والتي صنعناها بغير إرادتنا، التي فعلناها بمعرفة والتي فعلناها بغير معرفة، الخفية والظاهرة. يا رب اغفرها لنا، من أجل اسمك القدوس الذي دعي علينا. كرحمتك يا رب وليس كخطايانا.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات..
+
+التحليل
+يا إله كل الرأفات ورب كل عزاء، الذي عزانا كل حين بعزاء روحك القدوس، نشكرك لأنك أقمتنا للصلاة في هذه الساعة المقدسة، التي فيها أفضت نعمة روحك القدوس بغنى على تلاميذك القديسين ورسلك المكرمين الطوباويين مثل ألسنة نار. نسأل ونطلب منك يا محب البشر، اقبل إليك صلواتنا، واغفر خطايانا، وأرسل علينا نعمة روحك القدوس، وطهرنا من كل دنس الجسد والروح، وانقلنا إلى سيرة روحانية، لكي نسلك بالروح ولا نكمل شهوة الجسد. واجعلنا مستحقين أن نخدمك بطهارة وبر كل أيام حياتنا. لأنه يليق بك المجد والكرامة والعزة، مع أبيك الصالح والروح القدس، الآن وكل أوان وإلى الأبد أمين.
+
+طلبة تصلى آخر كل ساعة
+ارحمنا يا الله ثم ارحمنا. يا من في كل وقت وكل ساعة، في السماء وعلى الأرض، مسجود له وممجد. المسيح إلهنا الصالح، الطويل الروح، الكثير الرحمة، الجزيل التحنن، الذي يحب الصديقين ويرحم الخطاة الذين أولهم أنا. الذي لا يشاء موت الخاطئ مثل ما يرجع ويحيا. الداعي الكل إلى الخلاص لأجل الموعد بالخيرات المنتظرة.
+يا رب اقبل منا في هذه الساعة وكل ساعة طلباتنا. سهل حياتنا، وأرشدنا إلى العمل بوصاياك. قدس أرواحنا. طهر أجسامنا. قوم أفكارنا. نق نياتنا. اشف أمراضنا واغفر خطايانا. ونجنا من كل حزن رديء ووجع قلب. أحطنا بملائكتك القديسين، لكي نكون بمعسكرهم محفوظين ومرشدين، لنصل إلى اتحاد الإيمان وإلى معرفة مجدك غير المحسوس وغير المحدود، فإنك مبارك إلى الأبد. أمين.
+اللهم اجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات...`,
+
+  "صلاة الساعة السادسة": `مقدمة كل ساعة
+
+باسم الآب والابن والروح القدس الإله الواحد آمين.
+يا رب ارحم. يا رب ارحم. يا رب بارك. آمين.
+المجد للآب والابن والروح القدس الآن وكل أوان وإلى دهر الدهور آمين.
+
+الصلاة الربانية
+اللهم اجعلنا مستحقين أن نقول بشكر:
+أبانا الذي في السموات. ليتقدس اسمك. ليأت ملكوتك. لتكن مشيئتك. كما في السماء كذلك على الأرض. خبزنا الذي للغد أعطنا اليوم. وأغفر لنا ذنوبنا كما نغفر نحن أيضا للمذنبين إلينا. ولا تدخلنا في تجربة. لكن نجنا من الشرير. بالمسيح يسوع ربنا لأن لك الملك والقوة والمجد إلى الأبد. آمين.
+
+صلاة الشكر
+فلنشكر صانع الخيرات الرحوم الله، أبا ربنا وإلهنا ومخلصنا يسوع المسيح، لأنه سترنا وأعاننا، وحفظنا، وقبلنا إليه وأشفق علينا وعضدنا، وأتى بنا إلى هذه الساعة. هو أيضا فلنسأله أن يحفظنا في هذا اليوم المقدس وكل أيام حياتنا بكل سلام. الضابط الكل الرب إلهنا.
+أيها السيد الإله ضابط الكل أبو ربنا وإلهنا ومخلصنا يسوع المسيح، نشكرك على كل حال ومن أجل كل حال، وفى كل حال، لأنك سترتنا، وأعنتنا، وحفظتنا، وقبلتنا إليك، وأشفقت علينا، وعضدتنا، وأتيت بنا إلى هذه الساعة.
+من أجل هذا نسأل ونطلب من صلاحك يا محب البشر، امنحنا أن نكمل هذا اليوم المقدس وكل أيام حياتنا بكل سلام مع خوفك. كل حسد، وكل تجربة وكل فعل الشيطان ومؤامرة الناس الأشرار، وقيام الأعداء الخفيين والظاهريين، انزعها عنا وعن سائر شعبك، وعن موضعك المقدس هذا. أما الصالحات والنافعات فارزقنا إياها. لأنك أنت الذي أعطيتنا السلطان أن ندوس الحيات والعقارب وكل قوة العدو. ولا تدخلنا في تجربة، لكن نجنا من الشرير.
+بالنعمة والرأفات ومحبة البشر اللواتي لابنك الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله المجد والإكرام والعزة والسجود تليق بك معه مع الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين.
+
+المزمور الخمسون
+ارحمني يا الله كعظيم رحمتك، ومثل كثرة رأفتك تمحو إثمي. اغسلني كثيرا من إثمي ومن خطيتي طهرني، لأني أنا عارف بإثمي وخطيتي أمامي في كل حين. لك وحدك أخطأت، والشر قدامك صنعت. لكي تتبرر في أقوالك. وتغلب إذا حوكمتُ. لأني هاأنذا بالإثم حبل بي، وبالخطايا ولدتني أمي. لأنك هكذا قد أحببت الحق، إذ أوضحت لي غوامض حكمتك ومستوراتها. تنضح على بزوفاك فأطهر، تغسلني فأبيض أكثر من الثلج. تسمعني سرورا وفرحا، فتبتهج عظامي المنسحقة. اصرف وجهك عن خطاياي، وامح كل آثامي. قلبا نقيا اخلق في يا الله، وروحا مستقيما جدده في أحشائي. لا تطرحني من قدام وجهك وروحك القدوس لا تنزعه منى. امنحني بهجة خلاصك، وبروح رئاسي عضدني فأعلم الأثمة طرقك والمنافقون إليك يرجعون، نجني من الدماء يا الله إله خلاصي، فيبتهج لساني بعدلك. يا رب افتح شفتي، فيخبر فمي بتسبيحك. لأنك لو آثرت الذبيحة لكنت الآن أعطي، ولكنك لا تسر بالمحرقات، فالذبيحة لله روح منسحق. القلب المنكسر والمتواضع لا يرذله الله، أنعم يا رب بمسرتك على صهيون، ولتبن أسوار أورشليم. حينئذ تسر بذبائح البر قربانا ومحرقات ويقربون على مذابحك العجول. هلليلويا.
+
+بدء الصلاة
+تسبحة الساعة السادسة من النهار المبارك، أقدمها للمسيح ملكي وإلهي، وأرجوه أن يغفر لي خطاياي.
+
+(1) المزمور الثالث والخمسون
+اللهم باسمك خلصني، وبقوتك احكم لي. استمع يا الله صلاتي، وأنصت إلى كلام فمي. فإن الغرباء قد قاموا علي، والأقوياء طلبوا نفسي. لم يجعلوا الله أمامهم. هوذا الله عوني، والرب ناصر نفسي، يرد الشرور على أعدائي، بحقك استأصلهم. فأذبح لك طائعا، وأعترف لاسمك يا رب فإنه صالح. لأنك من جميع الشدائد نجيتني، وبأعدائي نظرت عيناي. هلليلويا.
+
+(2) المزمور السادس والخمسون
+ارحمني يا الله ارحمني، فإنه عليك توكلتْ نفسي. وبظل جناحيك أعتصم، إلى أن يعبر الإثم. أصرخ إلى الله العلي، الإله المحسن إلى. أرسل من السماء فخلصني، وجعل العار على الذين يطأونني. أرسل الله رحمته وحقه، وخلص نفسي من بين الأشبال إذ نمت مضطربا. أسنان أبناء البشر سلاح وسهام، ولسانهم سيف مرهف. اللهم ارتفع على السموات، وليرتفع مجدك على سائر الأرض. نصبوا لرجلي فخاخا وأحنوا نفسي، حفروا قدام وجهي حفرة فسقطوا فيها.
+مستعد قلبي يا الله، مستعد قلبي، أسبح وأرتل في تمجيدي. استيقظ يا مجدي، استيقظ أيها المزمار والقيثارة. أنا أستيقظ مبكرا. أعترف لك في الشعوب يا رب، وأرتل لك في الأمم. لأن رحمتك قد عظمت إلى السموات، وإلى السحاب عدلك. اللهم ارتفع على السموات، وليرتفع مجدك على سائر الأرض. هلليلويا.
+
+(3) المزمور الستون
+استمع يا الله طلبتي، وأصغ إلى صلاتي. من أقاصي الأرض صرخت إليك، عندما ضجر قلبي. على الصخرة رفعتني وأرشدتني. صرتَ رجائي، وبرجا حصينا في وجه العدو. فأسكن في مسكنك إلى الدهر، وأستظل بستر جناحيك. لأنك أنت يا الله استمعت صلواتي، أعطيت ميراثا لخائفي اسمك. تزيد الملك أياما على أيامه، وسنينَ على سنيّه. إلى جيل فجيل، ويدوم إلى الأبد قدام الله. رحمتك وحقك يحفظانه. هكذا أرتل لاسمك إلى دهر الدهور، لأفي نذوري يوما فيوما. هلليلويا.
+
+(4) المزمور الثاني والستون
+يا الله إلهي، إليك أبكر، عطشت إليك نفسي. يشتاق إليك جسدي، في أرض مقفرة وموضع غير مسلوك ومكان بلا ماء. هكذا ظهرت لك في القدس، لأرى قوتك ومجدك. لأن رحمتك أفضل من الحياة، شفتاي تسبحانك. لذلك أباركك في حياتي، وباسمك أرفع يدي. فتشبع نفسي كما من شحم ودسم. بشفاه الابتهاج نبارك اسمك. كنت أذكرك على فراشي، وفى أوقات الأسحار كنت أرتل لك. لأنك صرت لي عونا، وبظل جناحيك أبتهج.
+التحقت نفسي وراءك، ويمينك عضدتني. أما الذين طلبوا نفسي للهلاك، فيدخلون في أسافل الأرض. ويدفعون إلى يد السيف، ويكونون أنصبة للثعالب. أما الملك فيفرح بالله، ويفتخر كل من يحلف به. لأن أفواه المتكلمين بالظلم تسد. هلليلويا.
+
+(5) المزمور السادس والستون
+ليتراءف الله علينا ويباركنا، وليظهر وجه علينا ويرحمنا. لتعرف في الأرض طريقك، وفى جميع الأمم خلاصك. فلتعترف لك الشعوب يا الله، فلتعترف لك الشعوب كلها. لتفرح الأمم وتبتهج، لأنك تحكم في الشعوب بالاستقامة، وتهدى الأمم في الأرض. فلتعترف لك الشعوب يا الله، فلتعترف لك الشعوب جميعا. الأرض أعطت ثمرتها، فليباركنا الله إلهنا. ليباركنا الله، فلتخشه جميع أقطار الأرض. هلليلويا.
+
+(6) المزمور التاسع والستون
+اللهم التفت إلى معونتي، يا رب أسرع وأعنى. ليخزى ويخجل طالبو نفسي، وليرتدَّ إلى خلف ويخجل الذين يبتغون لي الشر. وليرجع بالخزي سريعا القائلون لي: نِعِمَّا نِعِمَّا. وليبتهج ويفرح بك جميع الذين يلتمسونك، وليقل في كل حين محبو خلاصك: فليتعظم الرب. وأما أنا فمسكين وفقير، اللهم أعنى. أنت معيني ومخلصي يا رب فلا تبطئ. هلليلويا.
+
+(7) المزمور الثالث والثمانون
+مساكنك محبوبة يا رب إله القوات. تشتاق وتذوب نفسي للدخول إلى ديار الرب. قلبي وجسمي قد ابتهجا بالإله الحي. لأن العصفور وجد له بيتا، واليمامة عشا لتضع فيه أفراخها. مذابحَك يا رب اله القوات، ملكي وإلهي. طوبى لكل الساكنين في بيتك، يباركونك إلى الأبد.
+طوبى للرجل الذي نصرته من عندك يا رب، رتب مصاعد في قلبه. في وادي البكاء، في المكان الذي قرره. لأن البركات يعطيها واضع الناموس. يسيرون من قوة إلى قوة، يتجلى إله الآلهة في صهيونَ.
+أيها الرب إله القوات استمع لصلاتي، أنصت يا إله يعقوب. وانظر أيها الإله ناصرنا، واطلع إلى وجه مسيحك. لأن يوما صالحا في ديارك خير من آلاف. اخترت لنفسي أن أطرَح على باب بيت الله، أفضل من أن أسكن في مظال الخطاة. لأن الرب الإله يحب الرحمة والحق، ويعطى مجدا ونعمة. الرب لا يمنع الخيرات عن السالكين بالدعة. يا رب إله القوات، طوبى للإنسان المتكل عليك. هلليلويا.
+
+(8) المزمور الرابع والثمانون
+رضيتَ يا رب عن أرضك، رددتَ سبى يعقوب. غفرتَ آثام شعبك، سترتَ جميع خطاياهم. حللتَ كل رجزك، رجعتَ عن سخط غضبك. ردَّنا يا إله خلاصنا، واصرف غضبك عنا. هل إلى الأبد تغضب علينا، أو تواصل رجزك من جيل إلى جيل؟ أنت يا الله تعود فتحيينا، وشعبك يفرح بك. أرنا يا رب رحمتك، وأعطنا خلاصك.
+إني أسمع ما يتكلم به الرب الإله، لأنه يتكلم بالسلام لشعبه ولقديسيه، وللذين رجعوا إليه بكل قلوبهم. لأن خلاصه قريب من جميع خائفيه، ليسكن المجد في أرضنا. الرحمة والحق تلاقيا، البر والسلام تلاثما. الحق من الأرض أشرق، والبر من السماء تطلع. لأن الرب يعطى الخيرات، وأرضنا تعطى ثمرها. البر أمامه يسلك ويطأ في طريق خطواته. هلليلويا.
+
+(9) المزمور الخامس والثمانون
+أمل يا رب أذنك واستمعني، لأني مسكين وبائس أنا. احفظ نفسي لأني بار، يا إلهي خلص عبدك المتكل عليك. ارحمني يا رب، لأني إليك أصرخ اليوم كله. فرح نفس عبدك، لأني إليك يا رب رفعت نفسي. لأنك أنت يا رب صالح ووديع، ورحمتك كثيرة لكافة المستغيثين بك.
+أنصت يا رب إلي صلاتي، وأصغ إلى صوت تضرعي. في يوم شدتي إليك صرختُ فأجبتني. فليس لك شبيه في الآلهة يا رب، ولا من يصنع كأعمالك. كل الأمم الذين خلقتهم يأتون ويسجدون أمامك يا رب، ويمجدون اسمك. لأنك أنت عظيم وصانع العجائب، أنت وحدك الإله العظيم.
+اهدني يا رب إلى طريقك فأسلك في حقك، ليفرح قلبي عند خوفه من اسمك. أعترف لك أيها الرب إلهي من كل قلبي، وأمجد اسمك إلى الأبد. لأن رحمتك عظيمة على، وقد نجيت نفسي من الجحيم السفلي.
+اللهم إن مخالفي الناموس قد قاموا علىّ ومجمع الأعزاء طلبوا نفسي، ولم يسبقوا أن يجعلوك أمامهم. وأنت أيها الرب الإله أنت رؤوف ورحيم. أنت طويل الروح، وكثير الرحمة وصادق. انظر إلي وارحمني. أعطِ عزة لعبدك، وخلص ابن أمتك. اصنع معي آية صالحة، ليرى ذلك مبغضي فيخزوا. لأنك أنت يا رب أعنتني وعزيتني. هلليلويا.
+
+(10) المزمور السادس والثمانون
+أساساته في الجبال المقدسة. يحب الرب أبواب صهيون، أفضل من جميع مساكن يعقوب. أعمال مجيدة قد قيلت عنك يا مدينة الله.
+أذكر رَهَبَ وبابل اللتين تعرفانني. هوذا القبائل الغريبة وصور وشعب الحبشة، هؤلاء كانوا هناك. صهيون الأم تقول إن إنسانا وإنسانا ولد فيها، وهو العلي الذي أسسها إلى الأبد. الرب يحدّث في كتب الشعوب والرؤساء، أولئك الذين ولدوا فيها. لأن سكنى الفرحين جميعهم فيكِ. هلليلويا.
+
+(11) المزمور التسعون
+الساكن في عون العَليّ، يستريح في ظل إله السماء. يقول للرب أنت هو ناصري وملجأي، إلهي فأتكل عليه. لأنه ينجيك من فخ الصياد، ومن كلمة مقلقة. في وسط منكبيه يظللك، وتحت جناحيه تعتصم، عدله يحيط بك كالسلاح. فلا تخشى من خوف الليل، ولا من سهم يطير في النهار. ولا من أمر يسلك في الظلمة، ولا من سقطة وشيطان الظهيرة. يسقط عن يسارك ألوف، وعن يمينك ربوات، وأما أنت فلا يقتربون إليك. بل بعينيك تتأمل، ومجازاة الخطاة تبصر.
+لأنك أنت يا رب رجائي. جعلتَ العليَّ ملجأك. فلا تصيبك الشرور، ولا تدنو ضربة من مسكنك. لأنه يوصى ملائكته بك، ليحفظوك في سائر طرقك. وعلى أيديهم يحملونك، لئلا تعثر بحجر رجلك. تطأ الأفعى وملكَ الحيات، وتسحق الأسد والتنين. لأنه على أتكل فأنجيه، أرَفعه (أستره) لأنه عرف اسمي. يدعوني فأستجيب له. معه أنا في الشدة، أنقذه وأمجده. ومن طول الأيام أشبعه، وأريه خلاصي. هلليلويا.
+
+(12) المزمور الثاني والتسعون
+الرب قد ملك، ولبس الجلال. لبس الرب القوة، وتمنطق بها. لأنه ثبت المسكونة فلن تتزعزع. كرسيك ثابت منذ البدء، وأنت هو منذ الأزل. رفعت الأنهار يا رب، رفعت الأنهار صوتها. ترفع الأنهار صوتها، من صوت مياه كثيرة. عجيبة هي أهوال البحر، وعجيب هو الرب في الأعالي. شهاداته صادقة جدا، لبيتك ينبغي التقديس يا رب طول الأيام. هلليلويا.
+
+(إنجيل متى 5: 1-16)
+فلما أبصر الجموع صعد إلى الجبل. وعندما جلس تقدم إليه تلاميذه، ففتح فاه وعلمهم قائلا: طوبى للمساكين بالروح، لأن لهم ملكوت السموات. طوبى للحزانى الآن، لأنهم يتعزون. طوبى للودعاء، لأنهم يرثون الأرضَ. طوبى للجياع والعطاش إلى البر لأنهم يُشبعون. طوبى للرحماء لأنهم يُرحمون. طوبى لأنقياء القلب لأنهم يعاينون الله. طوبى لصانعي السلام، لأنهم يُدعَون أبناءَ الله. طوبى للمطرودين من أجل البر لأن لهم ملكوت السموات. طوبى لكم إذا طردوكم وعيروكم وقالوا فيكم من أجلي كل شر كاذبين. افرحوا وتهللوا لأن أجركم عظيم في السموات، فإنهم هكذا طردوا الأنبياء الذين كانوا قبلكم.
+أنتم مِلح الأرض، فإذا فسد المِلح فبماذا يُملح؟ لا يصلح بعد لشيء، إلا لأن يطرح خارجا وتدوسه الناس. أنتم نور العالم. لا يمكن أن تخفى مدينة كائنة على جبل. ولا يوقدون سراجا ويضعونه تحت المكيال، بل يضعونه على المنارة فيضيء لكل من في البيت. هكذا فليضئ نوركم قدام الناس، لكي يروا أعمالكم الصالحة فيمجدوا أباكم الذي في السموات. (والمجد لله دائما)
+
+القطع
+يا من في اليوم السادس وفى الساعة السادسة سمرت على الصليب، من أجل الخطية التي تجرأ عليها أبونا أدم في الفردوس، مزق صك خطايانا أيها المسيح إلهنا وخلصنا. أنا صرخت إلى الله والرب سمعني. اللهم استجب صلاتي ولا ترفض طلبتي. التفت إليّ واسمعني. عشية وباكر ووقت الظهر، كلامي أقوله فيسمع صوتي، ويخلص نفسي بسلام. (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+يا يسوع المسيح إلهنا الذي سمرتَ على الصليب في الساعة السادسة، وقتلت الخطية بالخشبة، وأحييت الميت بموتك، الذي هو الإنسان الذي خلقته بيديك، الذي مات بالخطية. اقتل أوجاعنا بآلامك الشافية المحيية، وبالمسامير التي سمرت بها، أنقذ عقولنا من طياشة الأعمال الهيولية والشهوات العالمية، إلى تذكر أحكامك السمائية كرأفتك. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+إذ ليس لنا دالة ولا حجة ولا معذرة من أجل كثرة خطايانا، فنحن بك نتوسل إلى الذي ولد منك يا والدة الإله العذراء. لأن كثيرة هي شفاعتك، قوية ومقبولة عند مخلصنا. أيتها الأم الطاهرة، لا ترفضني الخطاة من شفاعتك عند الذي ولد منك، لأنه رحوم وقادر على خلاصنا، لأنه تألم من أجلنا لكي ينقذنا، فلتدركنا رأفتك سريعا لأننا قد تمسكنَّا جدا. أعنا يا الله مخلصنا من أجل مجد اسمك. يا رب نجنا واغفر لنا خطايانا، من أجل اسمك القدوس. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الدهور آمين).
+
+صنعت خلاصا في وسط الأرض كلها أيها المسيح إلهنا، عندما بسطت يديك الطاهرتين على عود الصليب. فلهذا كل الأمم تصرخ قائلة: المجد لك يا رب. (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+نسجد لشخصك غير الفاسد أيها الصالح، طالبين مغفرة خطايانا أيها المسيح إلهنا. لأن بمشيئتك سررت أن تصعد على الصليب، لتنجي الذين خلقتهم من عبودية العدو. نصرخ إليك ونشكرك لأنك ملأت الكل فرحا، أيها المخلص لما أتيت لتعين العالم، يا رب المجد لك. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+أنت هي الممتلئة نعمة يا والدة الإله العذراء. نعظمك لأن من قبل صليب ابنك انهبط الجحيم وبطل الموت. أمواتا كنا فنهضنا، واستحققنا الحياة الأبدية، ونلنا نعيم الفردوس الأول. من أجل هذا نمجد بشكر غيرَ المائت المسيح إلهنا.
+
+كيرياليسون (يا رب ارحم) 41 مرة
+
+قدوس قدوس قدوس
+قدوس، قدوس، قدوس، رب الصباؤوت. السماء والأرض مملوءتان من مجدك وكرامتك. ارحمنا يا الله الآب ضابط الكل. أيها الثالوث القدوس ارحمنا. أيها الرب إله القوات كن معنا، لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك.
+حل واغفر واصفح لنا يا الله عن سيئاتنا، التي صنعناها بإرادتنا والتي صنعناها بغير إرادتنا، التي فعلناها بمعرفة والتي فعلناها بغير معرفة، الخفية والظاهرة. يا رب اغفرها لنا، من أجل اسمك القدوس الذي دعي علينا. كرحمتك يا رب وليس كخطايانا.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات..
+
+التحليل
+نشكرك يا ملكنا ضابط الكل أبا ربنا وإلهنا مخلصنا يسوع المسيح ونمجدك، لأنك جعلت أوقات الآلام أبنك الوحيد أوقات عزاء وصلاة. اقبل إليك تضرعنا، وامح عنا صك خطايانا المكتوبة علينا، كما مزقته في هذه الساعة المقدسة بصليب ابنك الوحيد يسوع المسيح ربنا ومخلص نفوسنا، هذا الذي به هدمتَ كل قوة العدو.
+أعطنا يا الله وقتا بهيا، وسيرة بلا عيب، وحياة هادئة، لنرضي اسمك القدوس المسجود له، ونقف أمام المنبر المخوف العادل الذي لابنك الوحيد يسوع المسيح ربنا بغير وقوع في دينونة، ونمجدك مع كافة قديسيك. أنت الآب غير المبتدئ والابن المساوي لك، والروح القدس المحيى، الآن وكل أوان وإلى دهر الدهور كلها. أمين.
+
+طلبة تصلى آخر كل ساعة
+ارحمنا يا الله ثم ارحمنا. يا من في كل وقت وكل ساعة، في السماء وعلى الأرض، مسجود له وممجد. المسيح إلهنا الصالح، الطويل الروح، الكثير الرحمة، الجزيل التحنن، الذي يحب الصديقين ويرحم الخطاة الذين أولهم أنا. الذي لا يشاء موت الخاطئ مثل ما يرجع ويحيا. الداعي الكل إلى الخلاص لأجل الموعد بالخيرات المنتظرة.
+يا رب اقبل منا في هذه الساعة وكل ساعة طلباتنا. سهل حياتنا، وأرشدنا إلى العمل بوصاياك. قدس أرواحنا. طهر أجسامنا. قوم أفكارنا. نق نياتنا. اشف أمراضنا واغفر خطايانا. ونجنا من كل حزن رديء ووجع قلب. أحطنا بملائكتك القديسين، لكي نكون بمعسكرهم محفوظين ومرشدين، لنصل إلى اتحاد الإيمان وإلى معرفة مجدك غير المحسوس وغير المحدود، فإنك مبارك إلى الأبد. أمين.
+اللهم اجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات...`,
+
+  "صلاة الساعة التاسعة": `مقدمة كل ساعة
+
+باسم الآب والابن والروح القدس الإله الواحد آمين.
+يا رب ارحم. يا رب ارحم. يا رب بارك. آمين.
+المجد للآب والابن والروح القدس الآن وكل أوان وإلى دهر الدهور آمين.
+
+الصلاة الربانية
+اللهم اجعلنا مستحقين أن نقول بشكر:
+أبانا الذي في السموات. ليتقدس اسمك. ليأت ملكوتك. لتكن مشيئتك. كما في السماء كذلك على الأرض. خبزنا الذي للغد أعطنا اليوم. وأغفر لنا ذنوبنا كما نغفر نحن أيضا للمذنبين إلينا. ولا تدخلنا في تجربة. لكن نجنا من الشرير. بالمسيح يسوع ربنا لأن لك الملك والقوة والمجد إلى الأبد. آمين.
+
+صلاة الشكر
+فلنشكر صانع الخيرات الرحوم الله، أبا ربنا وإلهنا ومخلصنا يسوع المسيح، لأنه سترنا وأعاننا، وحفظنا، وقبلنا إليه وأشفق علينا وعضدنا، وأتى بنا إلى هذه الساعة. هو أيضا فلنسأله أن يحفظنا في هذا اليوم المقدس وكل أيام حياتنا بكل سلام. الضابط الكل الرب إلهنا.
+أيها السيد الإله ضابط الكل أبو ربنا وإلهنا ومخلصنا يسوع المسيح، نشكرك على كل حال ومن أجل كل حال، وفى كل حال، لأنك سترتنا، وأعنتنا، وحفظتنا، وقبلتنا إليك، وأشفقت علينا، وعضدتنا، وأتيت بنا إلى هذه الساعة.
+من أجل هذا نسأل ونطلب من صلاحك يا محب البشر، امنحنا أن نكمل هذا اليوم المقدس وكل أيام حياتنا بكل سلام مع خوفك. كل حسد، وكل تجربة وكل فعل الشيطان ومؤامرة الناس الأشرار، وقيام الأعداء الخفيين والظاهريين، انزعها عنا وعن سائر شعبك، وعن موضعك المقدس هذا. أما الصالحات والنافعات فارزقنا إياها. لأنك أنت الذي أعطيتنا السلطان أن ندوس الحيات والعقارب وكل قوة العدو. ولا تدخلنا في تجربة، لكن نجنا من الشرير.
+بالنعمة والرأفات ومحبة البشر اللواتي لابنك الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله المجد والإكرام والعزة والسجود تليق بك معه مع الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين.
+
+المزمور الخمسون
+ارحمني يا الله كعظيم رحمتك، ومثل كثرة رأفتك تمحو إثمي. اغسلني كثيرا من إثمي ومن خطيتي طهرني، لأني أنا عارف بإثمي وخطيتي أمامي في كل حين. لك وحدك أخطأت، والشر قدامك صنعت. لكي تتبرر في أقوالك. وتغلب إذا حوكمتُ. لأني هاأنذا بالإثم حبل بي، وبالخطايا ولدتني أمي. لأنك هكذا قد أحببت الحق، إذ أوضحت لي غوامض حكمتك ومستوراتها. تنضح على بزوفاك فأطهر، تغسلني فأبيض أكثر من الثلج. تسمعني سرورا وفرحا، فتبتهج عظامي المنسحقة. اصرف وجهك عن خطاياي، وامح كل آثامي. قلبا نقيا اخلق في يا الله، وروحا مستقيما جدده في أحشائي. لا تطرحني من قدام وجهك وروحك القدوس لا تنزعه منى. امنحني بهجة خلاصك، وبروح رئاسي عضدني فأعلم الأثمة طرقك والمنافقون إليك يرجعون، نجني من الدماء يا الله إله خلاصي، فيبتهج لساني بعدلك. يا رب افتح شفتي، فيخبر فمي بتسبيحك. لأنك لو آثرت الذبيحة لكنت الآن أعطي، ولكنك لا تسر بالمحرقات، فالذبيحة لله روح منسحق. القلب المنكسر والمتواضع لا يرذله الله، أنعم يا رب بمسرتك على صهيون، ولتبن أسوار أورشليم. حينئذ تسر بذبائح البر قربانا ومحرقات ويقربون على مذابحك العجول. هلليلويا.
+
+بدء الصلاة
+تسبحة الساعة التاسعة من النهار المبارك أقدمها للمسيح ملكي وإلهي وأرجوه أن يغفر لي خطاياي.
+
+(1) المزمور الخامس والتسعون
+سبحوا الرب تسبيحا جديدا، سبحي الرب يا كل الأرض، سبحوا الرب وباركوا اسمه. بشروا من يوم إلى يوم بخلاصه. حدثوا في الأمم بمجده وبين جميع الشعوب بعجائبه، لأن الرب عظيم هو ومسبح جدا. مرهوب على كل الآلهة لأن كل آلهة الأمم شَيَاطين، أما الرب فصنع السموات. الجلال والبهاء قدامه، الطهر والجمال العظيم في قدسه.
+قدموا للرب يا جميع قبائل الأمم، قدموا للرب مجدا وكرامة، قدموا للرب مجدا لاسمه. احملوا الذبائح وادخلوا دياره، اسجدوا للرب في دياره المقدسة. فلتتزلزل الأرض كلها من أمام وجهه. قولوا بين الأمم إن الرب قد ملك على خشبة، وأيضا ثبت المسكونة فلن تتزعزع. يدين الشعوب بالاستقامة. فلتفرح السموات ولتبتهج الأرض وليعج البحر وجميع ملئه، تفرح الوديان وكل ما فيها، حينئذ يبتهج كل شجر الغاب أمام وجه الرب، لأنه يأتي ليدين الأرض، يدين المسكونة بالعدل والشعوب بالاستقامة هلليلويا.
+
+(2) المزمور السادس والتسعون
+الرب قد ملك فلتتهلل الأرض، ولتفرح الجزائر الكثيرة. سحاب وضباب حوله، العدل والقضاء قوام كرسيه، النار تسبق فتسلك أمامه، وبلهيب تحرق أعداءه الذين حوله. أضاءت بروقه المسكونة. نظرت الأرض فتزلزلت، ذابت الجبال مثل الشمع من قدام وجه الرب، من أمام وجه رب الأرض كلها. أخبرت السموات بعدله، وعاينت جميع الشعوب مجده.
+يخزى جميع الساجدين لصنعة الأيدي، المفتخرين بأصنامهم. اسجدوا لله يا جميع ملائكته. سمعت صهيون ففرحت، وتهللت بنات يهوذا، من أجل أحكامك يا رب. لأنك أنت هو الرب العالي على كل الأرض، ارتفعت جدا فوق جميع الآلهة.
+يا محبي الرب أبغضوا الشر. إن الرب يحفظ نفوس أبراره، وينجيهم من أيدي الخطاة. نور أشرق للصديقين وفرح للمستقيمي القلوب. افرحوا أيها الصديقون بالرب. واعترفوا لذكر قدسه. هلليلويا.
+
+(3) المزمور السابع والتسعون
+سبحوا الرب تسبيحا جديدا لأن الرب قد صنع أعمالا عجيبة، خلصتْ له يمينه وذراعه القدوس، أعلن الرب خلاصه وكشف قدام الأمم عدله. ذكر رحمته ليعقوب وحقه لبيت إسرائيل. نظرت أقاصي الأرض جميعا خلاص إلهنا.
+هللوا للرب يا كل الأرض، سبحوا وهللوا ورتلوا. رتلوا للرب بالقيثارة، بالقيثارة وصوت المزمار. بأبواق خافقة وصوت بوق القرن، هللوا أمام الرب الملك. فليعج البحر وكل ملئه، المسكونة وكل الساكنين فيها. تصفق جميع الأنهار، الجبال تبتهج أمام وجه الرب، لأنه أتى ليدين الأرض، يدين المسكونة بالعدل والشعوب بالاستقامة هلليلويا.
+
+(4) المزمور الثامن والتسعون
+الرب قد ملك فلترتعد الشعوب. الجالس على الشاروبيم فلتتزلزل الأرض. عظيم هو الرب في صهيون ومتعال على كل الشعوب. فليعترفوا لاسمه العظيم لأنه مرهوب وقدوس وكرامة الملك أن يحب العدل أنت هيأت الاستقامة أنت أجريت القضاء والعدل في يعقوب.
+ارفعوا الرب إلهنا واسجدوا لموطئ قدميه فإنه قدوس هو. موسى وهرون بين كهنته وصموئيل بين الذين يدعون باسمه، كانوا يدْعون الرب فيستجيب لهم، بعمود الغمام كان يكلمهم. لأنهم حفظوا شهاداتِه، والأوامرَ التي أعطاهم. أيها الرب إلهنا، أنت استجبت لهم. صرت لهم يا الله غفورا، ومنتقما على جميع أعمالهم. ارفعوا الرب إلهنا، واسجدوا في جبله المقدس، فإن الربَّ إلهنا قدوس. هلليلويا.
+
+(5) المزمور التاسع والتسعون
+هللوا للرب يا كل الأرض. اعبدوا الرب بالفرح، ادخلوا أمامه بالتهليل. اعلموا أن الرب هو إلهنا، هو صنعنا وليس نحن، ونحن شعبه وغنم رعيته. ادخلوا أبوابه بالاعتراف، ودياره بالتسابيح. اعترفوا له، وباركوا اسمه. فإن الرب صالح هو، والى الأبد رحمته، وإلى جيل فجيل حقه. هلليلويا.
+
+(6) المزمور المائة
+رحمة وحكما أسبحك يا رب. أترنم لك. وأتفهم في طريق بلا عيب. متى تأتى إليّ؟ لقد كنت أسلك بدعة قلبي في وسط بيتي. لم أضع أمام عيني أمرا يخالف الناموسَ. صانعي المعصية أبغضتُ. لم يلصق بي قلب معوج، وعند ميلان الشرير عنى لم أكن أعلم، والذي يغتاب قريبه سرا كنت أطارده، المستكبر بعينيه والمنتفخ القلب لم أوآكله.
+عيناي على جميع أمناء الأرض لكي أجلسهم معي. السالك في الطريق بلا عيب هذا كان يخدمني. المتكبر لم يسكن في وسط بيتي. المتكلم بالظلم لم يستقِم أمام عيني. في أوقات الغدوات كنت أقتل جميع خطاة الأرض، لأبيد من مدينة الرب جميع صانعي الإثم هلليلويا.
+
+(7) المزمور المائة والتاسع
+قال الرب لربي: اجلس عن يميني حتى أضع أعداءك تحت موطئ قدميك. عصا قوة يرسل لك الرب من صهيون وتسود في وسط أعدائك. معك الرياسة في يوم قوتك، في بهاء القديسين. من البطن قبل كوكب الصبح ولدتك.
+أقسم الرب ولن يندمَ أنك أنت هو الكاهن على طقس ملكيصادَق. الرب عن يمينك، يحطم في يوم رجزه ملوكا، يقضي بين الأمم ويملأهم جثثا، يسحق رؤوس كثيرين على الأرض. وفي الطريق يشرب الماء من الوادي. لذلكَ يرفع رأسه هلليلويا.
+
+(8) المزمور المائة والعاشر
+أعترف لك يا رب من كل قلبي. في مجلس المستقيمين وفي مجمعهم. عظيمة هي أعمال الرب، ومشيئاته كلها مفحوصة، جلال وبهاء عمله، وعدله دائم إلى أبد الأبد. صنع ذكرا لجميع عجائبه. رحيم هو الرب ورؤوف، أعطى طعامه لأتقيائه، يذكر إلى الدهر ميثاقه. خبَّر شعبَه بقوة أعماله، ليعطيهم ميراث الأمم. أعمال يديه حق وعدل. كل وصاياه صادقة، ثابتة إلى دهر الدهور، مصنوعة بالحق والاستقامة. أرسل خلاصا لشعبه، أمر بعهده إلى الأبد. اسمه قدوس ومرهوب. رأس الحكمة مخافة الرب، والفهم صالح لكل من يعمل به، وتسبحته دائمة إلى الأبد هلليلويا.
+
+(9) المزمور المائة والحادي عشر
+طوبى للرجل الخائف الرب ويهوى وصاياه جدا. يقوى نسله على الأرض. جيل المستقيمين يُبارَك. مجدٌ وغِنىً في بيته، وبره يدوم إلى الأبد. نور أشرق في الظلمة للمستقيمين. رحيم هو الرب الإله ورؤوف وبار. صالح هو الرجل الذي يتراءف ويُقرض ويدبر أقواله بالحق، لأنه لا يتزعزع إلى الدهر. ذِكر الصديق يدوم إلى الأبد، ولا يخشى من خبر السوء. قلبه مستعد متكل على الرب. قلبه ثابت لا يتزعزع حتى يرى بأعدائه. فرق وأعطى المساكين. بره دائم إلى دهر الدهور. يرتفع قرنه بالمجد. الخاطئ يبصر فيغتاظ ويصر بأسنانه ويذوب، شهوة الخاطئ تبيد. هلليلويا.
+
+(10) المزمور المائة والثاني عشر
+سبحوا الرب أيها الفتيان، سبحوا اسم الرب. ليكن اسم الرب مباركا من الآن والى الأبد. من مشارق الشمس إلى مغاربها باركوا اسم الرب. الرب عال على كل الأمم وفوق السموات مجده. من مثل الرب إلهنا ؟! الساكن في الأعالي الناظر إلى المتواضعين في السماء وعلى الأرض، المقيم المسكين من التراب، الرافع البائس من المزبلة، لكي يُجلسه مع رؤساء شعبه. الذي يجعل العاقر ساكنة في بيت أم أولادٍ فرحة هلليلويا.
+
+(11) المزمور المائة والرابع عشر
+أحببتُ أن يسمع الرب صوت تضرعي. لأنه أمال أذنه إليّ فأدعوه كل أيامي. لأن أوجاع الموت اكتنفتني وشدائد الجحيم أصابتني. ضيقا وحزنا وجدت، وباسم الرب دعوت: يا رب نج نفسي. الرب رحيم وصدّيق وإلهنا يرحم. الذي يحفظ الأطفالَ هو الرب. اتضعتُ فخلصني. ارجعي يا نفسي إلى موضع راحتكِ، لأن الرب قد أحسن إلى، وأنقذ نفسي من الموت وعيني من الدموع ورجلي من الزلل، أرضي الربَّ أمامه في كورة الأحياء. هلليلويا.
+
+(12) المزمور المائة والخامس عشر
+آمنتُ لذلك تكلمتُ. وأنا اتضعت جدا. أنا قلت في حيرتي: إن كل الناس كاذبون. بماذا أكافئ الربَّ عن كل ما أعطانيه؟ كأس الخلاص آخذ وباسم الرب أدعو. أوفي نذوري للرب قدام كل شعبه.
+كريم أمام الرب موت قديسيه. يا رب أنا عبدُك، أنا عبدك وابنُ أمتك. قطّعتَ قيودي. فلك أذبح ذبيحة التسبيح، وباسم الرب أدعو. أوفي للرب نذوري في ديار بيت الرب، قدام كل شعبه، في وسط أورشليم. هلليلويا.
+
+(إنجيل لوقا 9: 10-17)
+ولما رجع الرسل حدثوه بما فعلوا. فأخذهم معه ودخل على انفرادٍ مدينة تسمى بيتَ صيدا. فلما علمت الجموع تبعوه فقبلهم وخاطبهم عن ملكوت الله، والمحتاجون إلى الشفاء شفاهم. وكان النهار قد بدأ يميل فتقدم إليه الاثنا عشر وقالوا له: اصرف الجموع ليذهبوا إلى القرى المحيطة والحقول، ليستريحوا ويجدوا ما يأكلونه، فإننا ههنا في موضع قفر. فقال لهم: أعطوهم أنتم ليأكلوا. فقالوا: ليس عندنا أكثر من خمس خبزات وسمكتين، إلا أن نمضي نحن ونشتري أطعمة لهذا الشعب جميعه. وكانوا نحو خمسة آلاف رجل. فقال لتلاميذه: ليتكئوا في كل موضع خمسين خمسين. ففعلوا هكذا وأتكأوهم أجمعين. فأخذ الخمسَ خبزاتٍ والسمكتين، ونظر إلى السماء، وباركها وقسمها، وأعطى التلاميذ ليضعوا أمام الجموع. فأكلوا جميعهم وشبعوا. ثم رفعوا ما فضل عنهم اثنتي عشرة قفة مملوءة. (والمجد لله دائما)
+
+القطع
+يا من ذاق الموت بالجسد في وقت الساعة التاسعة من أجلنا نحن الخطاة، أمت حواسنا الجسمانية أيها المسيح إلهنا ونجنا. فلتدنُ وسيلتي قدامك يا رب، كقولك فهمني. لتدخل طلبتي إلى حضرتك، ككلمتك أحيني (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+يا من أسلم الروحَ في يدي الآب عندما علقت على الصليب وقت الساعة التاسعة، وهديتَ اللصَّ المصلوبَ معك للدخول إلى الفردوس، لا تغفل عني أيها الصالح ولا ترذلني أنا الضال، بل قدس نفسي وأضئ فهمي واجعلني شريكا لنعمة أسرارك المحيية. لكي ما إذا ذقت من إحساناتك، أقدم لك تسبحة بغير فتور، مشتاقا إلى بهائك أفضل من كل شيء، أيها المسيح إلهنا ونجنا (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+يا من ولدت من البتول من أجلنا، واحتملت الصلب أيها الصالح وقتلت الموت بموتك وأظهرت القيامة بقيامتك، لا تعرض يا الله عن الذين جبلتهم بيديك. أظهر محبتك للبشر أيها الصالح. اقبل من والدتك شفاعة من أجلنا. نج يا مخلص شعبًا متواضعًا. لا تتركنا إلى الانقضاء ولا تسلمنا إلى الدهر، ولا تنقض عهدك ولا تنزع عنا رحمتك، من أجل إبراهيمَ حبيبِك واسحقَ عبدِك وإسرائيلَ قديسِك. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الدهور آمين).
+
+لما أبصر اللص رئيس الحياة على الصليب معلقا، قال: لولا أن المصلوبَ معنا إلهٌ متجسد، ما كانت الشمس أخفت شعاعها ولا الأرض ماجت مرتعدة. لكن أيها القادر على كل شيء، والمحتمل كل شيء، اذكرني يا رب متى جئتَ في ملكوتك (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+يا من قبل إليه اعتراف اللص على الصليب، اقبلنا إليك أيها الصالح. نحن المستوجبين حكم الموت من أجل خطايانا. نقر بخطايانا معه معترفين بألوهيتك، ونصرخ معه جميعًا: اذكرنا يا رب متى جئتَ في ملكوتك (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+عندما نظرت الوالدة الحمل والراعي مخلص العالم على الصليب معلقا قالت وهي باكية: أما العالم فيفرح لقبوله الخلاص، وأما أحشائي فتلتهب عند نظري إلى صلبوتك الذي أنت صابر عليه من أجل الكل، يا ابني والهي.
+
+كيرياليسون (يا رب ارحم) 41 مرة
+
+قدوس قدوس قدوس
+قدوس، قدوس، قدوس، رب الصباؤوت. السماء والأرض مملوءتان من مجدك وكرامتك. ارحمنا يا الله الآب ضابط الكل. أيها الثالوث القدوس ارحمنا. أيها الرب إله القوات كن معنا، لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك.
+حل واغفر واصفح لنا يا الله عن سيئاتنا، التي صنعناها بإرادتنا والتي صنعناها بغير إرادتنا، التي فعلناها بمعرفة والتي فعلناها بغير معرفة، الخفية والظاهرة. يا رب اغفرها لنا، من أجل اسمك القدوس الذي دعي علينا. كرحمتك يا رب وليس كخطايانا.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات..
+
+التحليل
+يا الله الآب أبو ربنا وإلهنا ومخلصنا يسوع المسيح هذا الذي بظهوره خلصتنا وأنقذتنا من عبودية العدو. نسألك باسمه المبارك العظيم أنقل عقولنا من الاهتمام العالمي والشهوات الجسدية، إلى تذكار أحكامك السمائية وكمل لنا محبتك للبشر أيها الصالح. ولتكن صلواتنا كل حين وصلاة هذه الساعة التاسعة مقبولة أمامك. وامنحنا أن نسلك كما يليق بالدعوة التي دعينا إليها. لكي إذا خرجنا من هذا الجسد نحسب مع الساجدين المستحقين لآلام ابنك الوحيد يسوع المسيح ربنا، ونظفر بالرحمة وغفران خطايانا والخلاص مع مصاف القديسين الذين أرضَوك بالحقيقة منذ الدهر والي الأبد.
+اللهم أبطل عنا كل قوة المعاند وجميع جنوده الرديئة، كما داسهم ابنك الوحيد بقوة صليبه المحيي. واقبلنا إليك يا سيدي يسوع المسيح كما قبلت اللص اليمين وأنت معلق على عود الصليب. وأنر علينا كما أنرت على الذين كانوا في ظلمة الجحيم. وردنا جميعا إلى فردوس النعيم لأنك يا سيدي إله مبارك. وينبغي لك مع أبيك الصالح والروح القدس، المجد والإكرام والعزة والسلطان والسجود إلى الأبد أمين.
+
+طلبة تصلى آخر كل ساعة
+ارحمنا يا الله ثم ارحمنا. يا من في كل وقت وكل ساعة، في السماء وعلى الأرض، مسجود له وممجد. المسيح إلهنا الصالح، الطويل الروح، الكثير الرحمة، الجزيل التحنن، الذي يحب الصديقين ويرحم الخطاة الذين أولهم أنا. الذي لا يشاء موت الخاطئ مثل ما يرجع ويحيا. الداعي الكل إلى الخلاص لأجل الموعد بالخيرات المنتظرة.
+يا رب اقبل منا في هذه الساعة وكل ساعة طلباتنا. سهل حياتنا، وأرشدنا إلى العمل بوصاياك. قدس أرواحنا. طهر أجسامنا. قوم أفكارنا. نق نياتنا. اشف أمراضنا واغفر خطايانا. ونجنا من كل حزن رديء ووجع قلب. أحطنا بملائكتك القديسين، لكي نكون بمعسكرهم محفوظين ومرشدين، لنصل إلى اتحاد الإيمان وإلى معرفة مجدك غير المحسوس وغير المحدود، فإنك مبارك إلى الأبد. أمين.
+اللهم اجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات...`,
+
+  "صلاة الغروب": `مقدمة كل ساعة
+
+باسم الآب والابن والروح القدس الإله الواحد آمين.
+يا رب ارحم. يا رب ارحم. يا رب بارك. آمين.
+المجد للآب والابن والروح القدس الآن وكل أوان وإلى دهر الدهور آمين.
+
+الصلاة الربانية
+اللهم اجعلنا مستحقين أن نقول بشكر:
+أبانا الذي في السموات. ليتقدس اسمك. ليأت ملكوتك. لتكن مشيئتك. كما في السماء كذلك على الأرض. خبزنا الذي للغد أعطنا اليوم. وأغفر لنا ذنوبنا كما نغفر نحن أيضا للمذنبين إلينا. ولا تدخلنا في تجربة. لكن نجنا من الشرير. بالمسيح يسوع ربنا لأن لك الملك والقوة والمجد إلى الأبد. آمين.
+
+صلاة الشكر
+فلنشكر صانع الخيرات الرحوم الله، أبا ربنا وإلهنا ومخلصنا يسوع المسيح، لأنه سترنا وأعاننا، وحفظنا، وقبلنا إليه وأشفق علينا وعضدنا، وأتى بنا إلى هذه الساعة. هو أيضا فلنسأله أن يحفظنا في هذا اليوم المقدس وكل أيام حياتنا بكل سلام. الضابط الكل الرب إلهنا.
+أيها السيد الإله ضابط الكل أبو ربنا وإلهنا ومخلصنا يسوع المسيح، نشكرك على كل حال ومن أجل كل حال، وفى كل حال، لأنك سترتنا، وأعنتنا، وحفظتنا، وقبلتنا إليك، وأشفقت علينا، وعضدتنا، وأتيت بنا إلى هذه الساعة.
+من أجل هذا نسأل ونطلب من صلاحك يا محب البشر، امنحنا أن نكمل هذا اليوم المقدس وكل أيام حياتنا بكل سلام مع خوفك. كل حسد، وكل تجربة وكل فعل الشيطان ومؤامرة الناس الأشرار، وقيام الأعداء الخفيين والظاهريين، انزعها عنا وعن سائر شعبك، وعن موضعك المقدس هذا. أما الصالحات والنافعات فارزقنا إياها. لأنك أنت الذي أعطيتنا السلطان أن ندوس الحيات والعقارب وكل قوة العدو. ولا تدخلنا في تجربة، لكن نجنا من الشرير.
+بالنعمة والرأفات ومحبة البشر اللواتي لابنك الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله المجد والإكرام والعزة والسجود تليق بك معه مع الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين.
+
+المزمور الخمسون
+ارحمني يا الله كعظيم رحمتك، ومثل كثرة رأفتك تمحو إثمي. اغسلني كثيرا من إثمي ومن خطيتي طهرني، لأني أنا عارف بإثمي وخطيتي أمامي في كل حين. لك وحدك أخطأت، والشر قدامك صنعت. لكي تتبرر في أقوالك. وتغلب إذا حوكمتُ. لأني هاأنذا بالإثم حبل بي، وبالخطايا ولدتني أمي. لأنك هكذا قد أحببت الحق، إذ أوضحت لي غوامض حكمتك ومستوراتها. تنضح على بزوفاك فأطهر، تغسلني فأبيض أكثر من الثلج. تسمعني سرورا وفرحا، فتبتهج عظامي المنسحقة. اصرف وجهك عن خطاياي، وامح كل آثامي. قلبا نقيا اخلق في يا الله، وروحا مستقيما جدده في أحشائي. لا تطرحني من قدام وجهك وروحك القدوس لا تنزعه منى. امنحني بهجة خلاصك، وبروح رئاسي عضدني فأعلم الأثمة طرقك والمنافقون إليك يرجعون، نجني من الدماء يا الله إله خلاصي، فيبتهج لساني بعدلك. يا رب افتح شفتي، فيخبر فمي بتسبيحك. لأنك لو آثرت الذبيحة لكنت الآن أعطي، ولكنك لا تسر بالمحرقات، فالذبيحة لله روح منسحق. القلب المنكسر والمتواضع لا يرذله الله، أنعم يا رب بمسرتك على صهيون، ولتبن أسوار أورشليم. حينئذ تسر بذبائح البر قربانا ومحرقات ويقربون على مذابحك العجول. هلليلويا.
+
+بدء الصلاة
+تسبحة الغروب المبارك أقدمها للمسيح ملكي والهي وأرجوه أن يغفر لي خطاياي.
+
+(1) المزمور المائة والسادس عشر
+سبحوا الربَّ يا جميع الأمم ولتباركه كافة الشعوب. لأن رحمته قد ثبتت علينا وحق الرب يدوم إلى الأبد هلليلويا.
+
+(2) المزمور المائة والسابع عشر
+اعترفوا للرب لأنه صالح وأن إلى الأبد رحمته. ليقل بيت إسرائيل إنه صالح وإن إلى الأبد رحمته. ليقل بيت هارون إنه صالح وإن إلى الأبد رحمته. ليقل أتقياء الرب إنه صالح وإن إلى الأبد رحمته.
+في ضيقتي صرختُ إلى الرب، فاستجاب لي وأخرجني إلى الرحب. الرب عوني فلا أخشى ماذا يصنع بي الإنسان. الرب لي معين وأنا أرى بأعدائي. الاتكال على الرب خير من الاتكال على البشر، الرجاء بالرب خير من الرجاء بالرؤساء. كل الأمم أحاطوا بي وباسم الرب انتقمتُ منهم. أحاطوا بي احتياطا واكتنفوني، وباسم الرب قهرتهم. أحاطوا بي مثل النحل حول الشهد، والتهبوا كنار في شوك، وباسم الرب انتقمت منهم. دفعتُ لأسقطَ والرب عضدني. قوتي وتسبحتي هو الرب وقد صار لي خلاصا. صوت التهليل والخلاص في مساكن الأبرار. يمين الرب صنعت قوة، يمين الرب رفعتني، يمين الرب صنعت قوة. فلن أموتَ بعدُ، بل أحيا وأحدث بأعمال الرب. تأديبا أدبني الرب وإلى الموت لم يُسْلِمْني.
+افتحوا لي أبواب البر لكي أدخل فيها وأعترفَ للرب. هذا هو باب الرب والصديقون يدخلون فيه. أعترف لك يا رب لأنك استجبت لي وكنت لي مخلصا. الحجر الذي رذله البناءون هذا صار رأسا للزاوية. من قبل الرب كان هذا وهو عجيب في أعيننا.
+هذا هو اليوم الذي صنعه الرب. فلنبتهج ونفرح فيه. يا رب خلصنا. يا رب سهل طريقنا. مبارك الآتي باسم الرب. باركناكم من بيت الرب. الله الرب أضاء علينا. رتبوا عيدا في الواصلين إلى قرون المذبح. أنت هو إلهي فأشكرك، إلهي أنت فأرفعك. أعترف لك يا رب، لأنك استجبت لي وصرت لي مخلصا. اشكروا الرب فإنه صالح وأن إلى الأبد رحمته هلليلويا.
+
+(3) المزمور المائة والتاسع عشر
+إليك يا رب صرخت في حزني فاستجبت لي. يا رب نج نفسي من الشفاه الظالمة ومن اللسان الغاش. ماذا تعطى وماذا تزاد من اللسان الغاش. سهام الأقوياء مرهفة مع جمر البرية. ويل لي فإن غربتي قد طالت عليّ، وسكنت في مساكن قيدار. طويلا سكنتْ نفسي في الغربة، ومع مبغضي السلام كنت صاحب سلام، وحين كنت أكلمهم كانوا يقاتلونني باطلا هلليلويا.
+
+(4) المزمور المائة والعشرون
+رفعت عيني إلى الجبال، من حيث يأتي عوني. معونتي من عند الرب الذي صنع السماء والأرض. لا يسلم رجلك للزلل، فما ينعس حافظك. هوذا لا ينعس ولا ينام حارس إسرائيل. الرب يحفظك. الرب يظلل على يدك اليمنى، فلا تحرقك الشمس بالنهار ولا القمر بالليل. الرب يحفظك من كل سوء. الرب يحفظ نفسك. الرب يحفظ دخولك وخروجك، من الآن والي الأبد هلليلويا.
+
+(5) المزمور المائة والحادي والعشرون
+فرحت بالقائلين لي إلى بيت الرب نذهب. وقفت أرجلنا في ديار أورشليم، أورشليم المبنية مثل مدينة متصلة بعضها ببعض. لأن هناك صعدت القبائل، قبائل الرب، شهادة لإسرائيل، يعترفون لاسم الرب. هناك نصبت كراسي للقضاء كراسي بيت داود.
+اسألوا السلام لأورشليم والخصبَ لمحبيك. ليكن السلام في حصنك والخصب في أبراجك الرصينة. من أجل اخوتي وأقربائي تكلمت من أجلك بالسلام، ومن أجل بيت الرب إلهنا التمست لك الخيرات هلليلويا.
+
+(6) المزمور المائة والثاني والعشرون
+إليك رفعت عينيّ يا ساكن السماء. فها هما مثل عيون العبيد إلى أيدي مواليهم، ومثل عيني الأمة إلى يدي سيدتها. كذلك أعيننا نحو الرب إلهنا حتى يتراءف علينا. ارحمنا يا رب ارحمنا، فإننا كثيرا ما امتلأنا هوانا، وكثيرا ما امتلأت نفوسنا العار اردده على المخصبين والهوان على المتعظمين هلليلويا.
+
+(7) المزمور المائة والثالث والعشرون
+لولا أن الربَّ كان معنا ـ ليقل إسرائيل ـ لولا أن الرب كان معنا عندما قام الناس علينا، لابتلعونا ونحن أحياء، عند سخط غضبهم علينا. إذا لغرقنا في الماء وعبرت نفوسنا السيل، بل جازت نفوسنا الماء الذي لا نهاية له. مبارك الرب الذي لم يسلمنا فريسة لأسنانهم. نجت أنفسنا مثل العصفور من فخ الصيادين، الفخ انكسر ونحن نجونا، عوننا باسم الرب الذي صنع السماء والأرض هلليلويا.
+
+(8) المزمور المائة والرابع والعشرون
+المتوكلون على الرب مثل جبل صهيون لا يتزعزع إلى الأبد، الساكن في أورشليم. الجبال حولها، والرب حول شعبه من الآن والى الأبد. الرب لا يترك عصا الخطاة تستقر على نصيب الصديقين، لكي لا يمد الصديقون أيديهم إلى الإثم.
+أحسن يا رب إلى الصالحين والى المستقيمي القلوب. أما الذين يميلون إلى العثرات فينزعهم الرب مع فعلة الإثم. والسلام على إسرائيل هلليلويا.
+
+(9) المزمور المائة والخامس والعشرون
+إذا ما رد الرب سبي صهيون صرنا فرحين. حينئذ امتلأ فمنا فرحا ولساننا تهليلا. حينئذ يقال في الأمم إن الرب قد عظم الصنيع معهم. عظم الرب الصنيع معنا فصرنا فرحين. اردد يا رب سبينا مثل السيول في الجنوب. الذين يزرعون بالدموع يحصدون بالابتهاج. سيرا كانوا يسيرون وهم باكون حاملين بذارهم، ويعودون بالفرح حاملين أغمارهم هلليلويا.
+
+(10) المزمور المائة والسادس والعشرون
+إن لم يبن الرب البيتَ فباطلا تعب البناءون، وإن لم يحرس الرب المدينة فباطلا سهر الحراس. باطل هو لكم التبكير. انهضوا من بعد جلوسكم يا آكلي الخبز بالهموم، فإنه يمنح أحباءه نوما.
+البنون ميراث من الرب أجرة ثمرة البطن. كالسهام بيد القوي كذلك أبناء المتيقظين. مغبوط هو الرجل الذي يملا جعبته منهم. حينئذ لا يخزون إذا كلموا أعداءهم في الأبواب هلليلويا.
+
+(11) المزمور المائة والسابع والعشرون
+طوبى لجميع الذين يتقون الرب السالكين في طرقه. تأكل من ثمرة أتعابك تصير مغبوطا ويكون لك الخير. امرأتك تصير مثلَ كرمة مخصبة في جوانب بيتك. بنوك مثل غروس الزيتون الجدد حول مائدتك. هكذا يُبارَك الإنسان المتقي الربَّ. يباركك الرب من صهيون، وتبصر خيرات أورشليم جميع أيام حياتك، وترى بني بنيك، والسلام على إسرائيل. هلليلويا.
+
+(12) المزمور المائة والثامن والعشرون
+مرارا كثيرة حاربوني منذ صباي ـ ليقل إسرائيل ـ مرارا كثيرة قاتلوني منذ شبابي، وإنهم لم يقدروا علي. على ظهري جلدني الخطاة وأطالوا إثمهم. الرب صدّيق هو، يقطع أعناق الخطاة. فليخز وليرتد إلى الوراء كل الذين يبغضون صهيون، وليكونوا مثل عشب السطوح الذي ييبَس قبل أن يقطع، الذي لم يملأ الحاصد منه يده، ولا الذي يجمع الغمورَ حضنه. ولم يقلْ المجتازون إن بركة الرب عليكم. باركناكم باسم الرب هلليلويا.
+
+(إنجيل لوقا 4: 38-41)
+ولما قام من المجمع دخل بيت سمعان. وكانت حماة سمعان بحمَّى شديدة. فسألوه من أجلها. فوقف فوقها وانتهر الحمى، فتركتها وفي الحال قامت وخدمتهم. وعند غروب الشمس كان كل الذين عندهم مرضى بأنواع أمراض كثيرة يقدمونهم إليه. أما هو فكان يضع يديه على كل واحد منهم فيشفيهم. وكانت الشياطين تخرج من كثيرين وهي تصرخ وتقول: أنت هو المسيح ابن الله. فكان ينتهرهم ولا يدَعهم ينطقون، لأنهم كانوا قد عرفوه أنه هو المسيح (والمجد لله دائما).
+
+القطع
+إذا كان الصديق بالجهد يخلص فأين أظهر أنا الخاطئ. ثقل النهار وحره لم أحتمل لضعف بشريتي. لكن أنت يا الله الرحوم احسبني مع أصحاب الساعة الحادية عشر. لأني هاأنذا بالآثام حبل بي وبالخطايا ولدتني أمي. فما أجسر أن أنظر إلى علو السماء، لكني أتكل على غنى رحمتك ومحبتك للبشرية، صارخا قائلا: اللهم اغفر لي أنا الخاطئ وارحمني (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+أسرع لي يا مخلص بفتح الأحضان الأبوية. لأني أفنيت عمري في اللذات والشهوات، وقد مضى منى النهار وفات، فالآن اتكل على غنى رأفتك التي لا تفرغ. فلا تتخل عن قلبٍ خاشع مفتقر لرحمتك. لأني إليك أصرخ يا رب بتخشع: أخطأت يا أبتاه إلى السماء وقدامك ولست مستحقا أن أدعَى لك ابنا، بل اجعلني كأحد أجرائك (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+لكل إثم بحرص ونشاط فعلتُ، ولكل خطيةٍ بشوق واجتهاد ارتكبتُ، ولكل عذابٍ وحكم استوجبتُ. فهيئي لي أسبابَ التوبة أيتها السيدة العذراء. فإليك أتضرع وبك أستشفع، وإياك أدعو أن تساعديني لئلا أخزى. وعند مفارقة نفسي من جسدي احضري عندي، ولمؤامرة الأعداء اهزمي، ولأبواب الجحيم أغلقي. لئلا يبتلعوا نفسي يا عروس بلا عيب للختن الحقيقي.
+
+كيرياليسون (يا رب ارحم) 41 مرة
+
+قدوس قدوس قدوس
+قدوس، قدوس، قدوس، رب الصباؤوت. السماء والأرض مملوءتان من مجدك وكرامتك. ارحمنا يا الله الآب ضابط الكل. أيها الثالوث القدوس ارحمنا. أيها الرب إله القوات كن معنا، لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك.
+حل واغفر واصفح لنا يا الله عن سيئاتنا، التي صنعناها بإرادتنا والتي صنعناها بغير إرادتنا، التي فعلناها بمعرفة والتي فعلناها بغير معرفة، الخفية والظاهرة. يا رب اغفرها لنا، من أجل اسمك القدوس الذي دعي علينا. كرحمتك يا رب وليس كخطايانا.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات..
+
+التحليل
+نشكرك يا ملكنا المتحنن لأنك منحتنا أن نعبر هذا اليوم بسلام وأتيت بنا إلى المساء شاكرين، وجعلتنا مستحقين أن ننظر النور إلى المساء. اللهم اقبل تمجيدنا هذا الذي صار الآن. ونجنا من حيل المضاد وأبطل سائر فخاخه المنصوبة لنا. هب لنا في هذه الليلة المقبلة سلامة بغير ألم ولا قلق ولا تعب ولا خيال. لنجتازها أيضا بسلام وعفاف، وننهض للتسابيح والصلوات كل حين وفي كل مكان، نمجد اسمك القدوس في كل شيء، مع الآب غير المدرك ولا المبتدئ، والروح القدس المحيي المساوي لك الآن وكل أوان والى دهر الدهور أمين.
+
+طلبة تصلى آخر كل ساعة
+ارحمنا يا الله ثم ارحمنا. يا من في كل وقت وكل ساعة، في السماء وعلى الأرض، مسجود له وممجد. المسيح إلهنا الصالح، الطويل الروح، الكثير الرحمة، الجزيل التحنن، الذي يحب الصديقين ويرحم الخطاة الذين أولهم أنا. الذي لا يشاء موت الخاطئ مثل ما يرجع ويحيا. الداعي الكل إلى الخلاص لأجل الموعد بالخيرات المنتظرة.
+يا رب اقبل منا في هذه الساعة وكل ساعة طلباتنا. سهل حياتنا، وأرشدنا إلى العمل بوصاياك. قدس أرواحنا. طهر أجسامنا. قوم أفكارنا. نق نياتنا. اشف أمراضنا واغفر خطايانا. ونجنا من كل حزن رديء ووجع قلب. أحطنا بملائكتك القديسين، لكي نكون بمعسكرهم محفوظين ومرشدين، لنصل إلى اتحاد الإيمان وإلى معرفة مجدك غير المحسوس وغير المحدود، فإنك مبارك إلى الأبد. أمين.
+اللهم اجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات...`,
+
+  "صلاة النوم": `مقدمة كل ساعة
+
+باسم الآب والابن والروح القدس الإله الواحد آمين.
+يا رب ارحم. يا رب ارحم. يا رب بارك. آمين.
+المجد للآب والابن والروح القدس الآن وكل أوان وإلى دهر الدهور آمين.
+
+الصلاة الربانية
+اللهم اجعلنا مستحقين أن نقول بشكر:
+أبانا الذي في السموات. ليتقدس اسمك. ليأت ملكوتك. لتكن مشيئتك. كما في السماء كذلك على الأرض. خبزنا الذي للغد أعطنا اليوم. وأغفر لنا ذنوبنا كما نغفر نحن أيضا للمذنبين إلينا. ولا تدخلنا في تجربة. لكن نجنا من الشرير. بالمسيح يسوع ربنا لأن لك الملك والقوة والمجد إلى الأبد. آمين.
+
+صلاة الشكر
+فلنشكر صانع الخيرات الرحوم الله، أبا ربنا وإلهنا ومخلصنا يسوع المسيح، لأنه سترنا وأعاننا، وحفظنا، وقبلنا إليه وأشفق علينا وعضدنا، وأتى بنا إلى هذه الساعة. هو أيضا فلنسأله أن يحفظنا في هذا اليوم المقدس وكل أيام حياتنا بكل سلام. الضابط الكل الرب إلهنا.
+أيها السيد الإله ضابط الكل أبو ربنا وإلهنا ومخلصنا يسوع المسيح، نشكرك على كل حال ومن أجل كل حال، وفى كل حال، لأنك سترتنا، وأعنتنا، وحفظتنا، وقبلتنا إليك، وأشفقت علينا، وعضدتنا، وأتيت بنا إلى هذه الساعة.
+من أجل هذا نسأل ونطلب من صلاحك يا محب البشر، امنحنا أن نكمل هذا اليوم المقدس وكل أيام حياتنا بكل سلام مع خوفك. كل حسد، وكل تجربة وكل فعل الشيطان ومؤامرة الناس الأشرار، وقيام الأعداء الخفيين والظاهريين، انزعها عنا وعن سائر شعبك، وعن موضعك المقدس هذا. أما الصالحات والنافعات فارزقنا إياها. لأنك أنت الذي أعطيتنا السلطان أن ندوس الحيات والعقارب وكل قوة العدو. ولا تدخلنا في تجربة، لكن نجنا من الشرير.
+بالنعمة والرأفات ومحبة البشر اللواتي لابنك الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله المجد والإكرام والعزة والسجود تليق بك معه مع الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين.
+
+المزمور الخمسون
+ارحمني يا الله كعظيم رحمتك، ومثل كثرة رأفتك تمحو إثمي. اغسلني كثيرا من إثمي ومن خطيتي طهرني، لأني أنا عارف بإثمي وخطيتي أمامي في كل حين. لك وحدك أخطأت، والشر قدامك صنعت. لكي تتبرر في أقوالك. وتغلب إذا حوكمتُ. لأني هاأنذا بالإثم حبل بي، وبالخطايا ولدتني أمي. لأنك هكذا قد أحببت الحق، إذ أوضحت لي غوامض حكمتك ومستوراتها. تنضح على بزوفاك فأطهر، تغسلني فأبيض أكثر من الثلج. تسمعني سرورا وفرحا، فتبتهج عظامي المنسحقة. اصرف وجهك عن خطاياي، وامح كل آثامي. قلبا نقيا اخلق في يا الله، وروحا مستقيما جدده في أحشائي. لا تطرحني من قدام وجهك وروحك القدوس لا تنزعه منى. امنحني بهجة خلاصك، وبروح رئاسي عضدني فأعلم الأثمة طرقك والمنافقون إليك يرجعون، نجني من الدماء يا الله إله خلاصي، فيبتهج لساني بعدلك. يا رب افتح شفتي، فيخبر فمي بتسبيحك. لأنك لو آثرت الذبيحة لكنت الآن أعطي، ولكنك لا تسر بالمحرقات، فالذبيحة لله روح منسحق. القلب المنكسر والمتواضع لا يرذله الله، أنعم يا رب بمسرتك على صهيون، ولتبن أسوار أورشليم. حينئذ تسر بذبائح البر قربانا ومحرقات ويقربون على مذابحك العجول. هلليلويا.
+
+بدء الصلاة
+تسبحة النوم من هذا اليوم المبارك أقدمها للمسيح ملكي والهي وأرجوه أن يغفر لي خطاياي.
+
+(1) المزمور المائة والتاسع والعشرون
+من الأعماق صرخت إليك يا رب، يا رب استمع صوتي. لتكن أذناك مصغيتين إلى صوت تضرعي. إن كنت للآثام راصدا يا رب، يا رب من يثبت لأن من عندك المغفرة. من أجل اسمك صبرْتُ لك يا رب، صبرَتْ نفسي لناموسك. انتظرت نفسي الرب من محرس الصبح إلى الليل. من محرس الصبح فلينتظر إسرائيل الرب. لأن الرحمة من عند الرب. عظيم هو خلاصه وهو يفتدي إسرائيل من كل آثامه هلليلويا.
+
+(2) المزمور المائة والثلاثون
+يا رب لم يرتفع قلبي، ولم تستعلِ عيناي، ولم أسلك في العظائم ولا في العجائب التي هي أعلى مني. فان كنت لم أتضع لكن رفعت صوتي مثل الفطيم من اللبن على أمه، كذلك المجازاة على نفسي. فليتكل إسرائيل على الرب من الآن والى الأبد هلليلويا.
+
+(3) المزمور المائة والحادي والثلاثون
+اذكر يا رب داود وكل دعته، كيف أقسم للرب ونذر لإله يعقوب: إني لا أدخل إلى مسكن بيتي، ولا أصعد على سرير فراشي، ولا أعطى لعيني نوما، ولا لأجفاني نعاسا، ولا راحة لصدغيَّ، إلى أن أجد موضعا للرب ومسكنا لإله يعقوبَ. ها قد سمعنا به في افراته ووجدناه في موضع الغابة. فلندخل إلى مساكنه ونسجد في الموضع الذي فيه استقرت قدماه.
+قم يا رب إلى راحتك أنت وتابوت موضع قدسك. كهنتك يلبسون البر وأبرارك يبتهجون. من أجل داود عبدك لا ترد وجهك عن مسيحك. حلف الرب لداود حقا ولا يخلف: لأجعَلنَّ من ثمرة بطنك على كرسيك. إن حفظ بنوك عهدي وشهاداتي التي أعلمهم إياها، فبنوهم أيضا يجلسون إلى الأبد على كرسيك. لأن الرب اختار صهيون ورضيها مسكنًا له. هذا هو موضع راحتي إلى أبد الأبد، ههنا أسكن لأني أردته. لصيدها أبارك بركة، لمساكينها أشبع خبزا، لكهنتها ألبس الخلاص وأبرارها يبتهجون ابتهاجا. هناك أقيم قرنا لداود. هيأتُ سراجا لمسيحي. لأعدائه ألبس الخزي وعليه يزهر قدسي هلليلويا.
+
+(4) المزمور المائة والثاني والثلاثون
+هوذا ما أحسن وما أحلي أن يسكن الاخوة معا. كالطيب الكائن على الرأس الذي ينزل على اللحية، لحية هارون النازلة على جيب قميصه. ومثل ندى حرمون المنحدر على جبل صهيون. لأن هناك أمر الرب بالبركة والحياة إلى الأبد هلليلويا.
+
+(5) المزمور المائة والثالث والثلاثون
+ها باركوا الربَّ يا عبيدَ الرب، القائمين في بيت الرب في ديار إلهنا. في الليالي ارفعوا أيديكم إلى القدس وباركوا الرب. يبارككم الرب من صهيون الذي خلق السماء والأرض هلليلويا.
+
+(6) المزمور المائة والسادس والثلاثون
+على أنهار بابل هناك جلسنا، فبكينا عندما تذكرنا صهيون. على الصفصاف في وسطها علقنا قيثاراتنا، لأنه هناك سألنا الذين سبونا أقوالَ التسبيح. والذين استاقونا إلى هناك قالوا: سبحوا لنا تسبحة من تسابيح صهيون.
+كيف نسبِّح تسبحة الرب في أرض غريبة. إن نسيتك يا أورشليم أنسَ يميني، ويلتصق لساني بحنكي إن لم أذكرك، إن لم أفضل أورشليم في ابتداء فرحي.
+اذكر يا رب بني أدوم في يوم أورشليم القائلين: انقضوا انقضوا حتى الأساس منها. يا بنت بابل الشقية طوبى لمن يكافئك مكافأتك التي جازيتينا. طوبى لمن يمسك أطفالك ويدفنهم عند الصخرة هلليلويا.
+
+(7) المزمور المائة والسابع والثلاثون
+أعترف لك يا رب من كل قلبي لأنك استمعت كل كلمات فمي. أمام الملائكة أرتل لك وأسجد قدام هيكلك المقدس، وأعترف لاسمك على رحمتك وحقك، لأنك قد عظمت اسمك القدوس على الكل. اليوم الذي أدعوك فيه أجبني بسرعة. تكثر التطلع على نفسي بقوة.
+فليعترف لك يا رب كل ملوك الأرض. لأنهم قد سمعوا سائر كلمات فمك وليسبحوا في طرق الرب. لأن مجد الرب عظيم لأن الرب عال ويعاين المتواضعات والكائنات يعرفها من بعد. إن سلكت في وسط الشدة فإنك تحييني. على رجز الأعداء مددت يدك وخلصتني يمينك. الرب يجازي عني، يا رب رحمتك دائمة إلى الأبد. أعمال يديك يا رب لا تتركها هلليلويا.
+
+(8) المزمور المائة والأربعون
+يا رب إليك صرخت فاستمع لي. أنصت إلى صوت تضرعي، إذا ما صرختُ إليك. لتستقم صلاتي كالبخور قدامك. وليكن رفع يدي كذبيحة مسائية. ضع يا رب حافظا لفمي، وبابا حصينا لشفتي. ولا تمل قلبي إلى كلام الشر، فيتعلل بعلل في الخطايا مع أناس فاعلي الإثم، ولا أتفق مع مختاريهم. فليؤدبني الصديق برحمة ويوبخني. أما زيت الخاطئ فلا يدهن رأسي، لأن صلاتي أيضا بمسرة. قد ابتُلِع أقوياؤهم عند الصخرة، يسمعون كلماتي لأنهم استلذوا. مثل شحم الأرض انشقوا على الأرض. تبددت عظامهم عند الجحيم، لأن عيوننا إليك يا رب، يا رب عليك توكلت فلا تقتل نفسي. احفظني من الفخ الذي قد نصبوه لي. ومن شكوك فاعلي الإثم. يسقط الخطاة في شبكتهم، وأكون أنا وحدي حتى يجوزَ الإثم هلليلويا.
+
+(9) المزمور المائة والحادي والأربعون
+بصوتي إلى الرب صرختُ، بصوتي إلى الرب تضرعتُ. أسكب أمامه توسلي. أبث لديه ضيقي، عند فناء روحي مني وأنت علمتَ سبلي. في الطريق التي أسلك أخفوا لي فخا، تأملت عن اليمين وأبصرت فلم يكن من يعرفني. ضاع المهرب مني وليس من يسأل عن نفسي. فصرختُ إليك يا رب وقلت: أنت هو رجائي وحظي في أرض الأحياء. أنصت إلى طلبتي فإنني قد تذللتُ جدا. نجني من الذين يضطهدونني لأنهم قد اعتزوا أكثر مني. أخرج من الحبس نفسي، لكي أشكر اسمك يا رب. إياي ينتظر الصديقون حتى تجازيني هلليلويا.
+
+(10) المزمور المائة والخامس والأربعون
+سبحي يا نفسي الربَّ، أسبح الرب في حياتي وأرتل لإلهي ما دمت موجودا. لا تتكلوا على الرؤساء ولا على بني البشر الذين ليس عندهم خلاص. تخرج روحهم فيعودون إلى ترابهم. في ذلك اليوم تهلك كافة أفكارهم.
+طوبى لمن إله يعقوب معينه. واتكاله على الرب إلهه، الذي صنع السماء والأرض والبحر وكل ما فيها. الحافظ العدل إلى الدهر، الصانع الحكم للمظلومين المعطي الطعام للجياع. الرب يحل المربوطين الرب يقيم الساقطين. الرب يُحَكِّم العميان. الرب يحب الصديقين. الرب يحفظ الغرباء، ويعضد اليتيم والأرملة. ويبيد طرق الخطاة. يملك الرب إلى الدهر، وإلهك يا صهيون من جيل إلى جيل هلليلويا.
+
+(11) المزمور المائة والسادس والأربعون
+سبحوا الرب فان المزمور جيد، ولإلهنا يلذ التسبيح. الرب يبني أورشليم. الرب يجمع متفرقي إسرائيل. الرب يشفي المنكسري القلوب، ويجبر جميع كسرهم. المحصي كثرة الكواكب، ولكافتها يعطي أسماء. عظيم هو الرب وعظيمة هي قوته، ولا إحصاء لفهمه. الرب يرفع الودعاء ويذل الخطاة إلى الأرض.
+ابتدئوا للرب بالاعتراف، رتلوا لإلهنا بالقيثارة. الذي يجلل السماء بالغمام، الذي يهيئ للأرض المطر، الذي يُنبت العشب على الجبال، والخضرة لخدمة البشر، ويعطي البهائم طعامها، ولفراخ الغربان التي تدعوه. لا يؤْثر قوة الفرس ولا يسر بساقي الرجل، بل يسر الرب بخائفيه وبالراجين رحمته هلليلويا.
+
+(12) المزمور المائة والسابع والأربعون
+سبحي الرب يا أورشليم، سبحي إلهك يا صهيون. لأنه قد قوى مغاليق أبوابك وبارك بنيك فيك. الذي جعل تخومَك في سلام، ويملأك من شحم الحنطة. الذي يرسل كلمته إلى الأرض فيسرع قوله عاجلا جدا. المعطي الثلج كالصوف، المذري الضباب كالرماد، ويلقي الجليد مثل الفتات. قدام وجه برْدِه من يقوم. يرسل كلمته فتذيبه، تهب ريحه فتسيل المياه. المخبر كلمته ليعقوب وفرائضه وأحكامه لإسرائيل. لم يصنع هكذا بكل الأمم، وأحكامُه لم يوضحها لهم هلليلويا.
+
+(إنجيل لوقا 2: 25-32)
+وإذا إنسان كان بأورشليم اسمه سمعان، وهذا الإنسان كان بارا تقيا متوقعا تعزية إسرائيل، والروح القدس كان عليه. وكان قد أعلم بوحي من الروح القدس أنه لا يرى الموت قبل أن يعاين المسيح الرب. فأقبل بالروح إلى الهيكل. ولما دخل بالطفل يسوع أبواه ليصنعا عنه كما يجب في الناموس، حمله سمعان على ذراعيه وبارك الله قائلا: الآن يا سيدي تطلق عبدك بسلام حسب قولك، لأن عيني قد أبصرتا خلاصك الذي أعددته قدام جميع الشعوب. نورا تجلى للأمم، ومجدا لشعبك إسرائيل. (والمجد لله دائما)
+
+القطع
+هوذا أنا عتيد أن أقف أمام الديان العادل، مرعوبا ومرتعبا من كثرة ذنوبي، لأن العمر المنقضي في الملاهي يستوجب الدينونة. لكن توبي يا نفسي مادمتِ في الأرض ساكنة، لأن التراب في القبر لا يسبح. وليس في الموتى من يذكر، ولا في الجحيم من يشكر. بل انهضي من رقاد الكسل وتضرعي إلى المخلص بالتوبة قائلة: اللهم ارحمني وخلصني. (ذوكصابتري كيه إيو كي آجيو ابنيفماتي - المجد للآب والابن والروح القدس).
+
+لو كان العمر ثابتا وهذا العالم مؤبدا، لكان لك يا نفسي حجة واضحة، لكن إذا انكشفت أفعالك الرديئة وشرورك القبيحة أمام الديان العادل، فأيَّ جواب تجيبين وأنت على سرير الخطايا منطرحة، وفى إخضاع الجسد متهاونة؟ أيها المسيح إلهنا لكرسي حكمك المرهوب أفزع، ولمجلس دينونتك أخشع، ولنور شعاع لاهوتك أجزع، أنا الشقي المتدنس، الراقد على فراشي المتهاون في حياتي. لكنى أتخذ صورة العشار قارعا صدري، قائلا: اللهم اغفر لي فإني خاطى. (كي نين، كي آ إي، كي ايستوس إي أوناس تون إي أونون آمين - الآن وكل أوان وإلى دهر الداهرين آمين).
+
+أيتها العذراء الطاهرة أسبلي ظلك السريع المعونة على عبدك. وأبعدي أمواج الأفكار الرديئة عنى. وأنهضي نفسي المريضة للصلاة والسهر، لأنها استغرقت في سُبات عميق. فإنك أم قادرة رحيمة معينة، والدة ينبوع الحياة، ملكي والهي، يسوع المسيح رجائي.
+
+تفضل يا رب
+تفضل يا رب أن تحفظنا في هذا اليوم بغير خطية. مبارك أنت أيها الرب إله آبائنا ومتزايد بركة، واسمك القدوس مملوء مجدا إلى الأبد. أمين. فلتكن رحمتك علينا يا رب كمثل اتكالنا عليك، لأن أعين الكل تترجاك، لأنك أنت الذي تعطيهم طعامهم في حينه. اسمعنا يا الله مخلصنا يا رجاء أقطار الأرض كلها. وأنت يا رب تحفظنا وتنجينا من هذا الجيل وإلى الأبد. أمين.
+مبارك أنت يا رب، علمني عدلك، مبارك أنت يا رب، فهمني حقوقك. مبارك أنت يا رب، أنر لي برك. يا رب رحمتك دائمة إلى الأبد. أعمال يديك يا رب لا ترفضها، لأنك صرت لي ملجأ من جيل إلى جيل.
+أنا طلبت الرب وقلت: ارحمني وخلص نفسي، فإني أخطأت إليك. يا رب التجأت إليك فخلصني، وعلمني أن أصنع مشيئتك. لأنك أنت هو إلهي، وعندك ينبوع الحياة، وبنورك يا رب نعاين النور. فلتأت رحمتك للذين يعرفونك، وبرك للمستقيمي القلوب. لك تجب البركة. لك يحق التسبيح. لك ينبغي التمجيد، أيها الآب والابن والروح القدس، الكائن منذ البدء والآن وإلى الأبد. آمين. جيد هو الاعتراف للرب، والترتيل لاسمك أيها العلي. أن يخبر برحمتك في الغدوات، وحقك في كل ليلة.
+
+الثلاث تقديسات
+قدوس الله، قدوس القوى، قدوس الحي الذي لا يموت، الذي ولد من العذراء، ارحمننا. قدوس الله، قدوس القوى، قدوس الحي الذي لا يموت، الذي صلب عنا، ارحمنا. قدوس الله، قدوس القوى، قدوس الحي الذي لا يموت، الذي قام من الأموات وصعد إلى السموات، ارحمنا. المجد للآب والابن والروح القدس، الآن وكل أوان وإلى دهر الدهور. أمين. أيها الثالوث القدوس ارحمنا. أيها الثالوث القدوس ارحمنا. أيها الثالوث القدوس ارحمنا.
+يا رب اغفر لنا خطايانا. يا رب اغفر لنا آثامنا. يا رب اغفر لنا زلاتنا. يا رب افتقد مرضى شعبك، اشفهم من أجل اسمك القدوس. آباؤنا وإخوتنا الذين رقدوا، يا رب نيح نفوسهم. يا من هو بلا خطية، يا رب ارحمنا. يا من بلا خطية، يا رب أعنا، واقبل طلباتنا إليك. لأن لك المجد والعزة والتقديس المثلث. يا رب ارحم. يا رب ارحم يا رب بارك. أمين.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات....
+
+السلام لك
+السلام لك. نسألك أيتها القديسة الممتلئة مجدا العذراء كل حين، والدة الإله أم المسيح، أصعدي صلواتنا إلى ابنك الحبيب ليغفر لنا خطايانا.
+السلام للتي ولدت لنا النور الحقيقي المسيح إلهنا، العذراء القديسة، اسألي الرب عنا، ليصنع رحمة مع نفوسنا، ويغفر لنا خطايانا.
+أيتها العذراء مريم والدة الإله، القديسة الشفيعة الأمينة لجنس البشرية، اشفعي فينا أمام المسيح الذي ولدته لكي ينعم علينا بغفران خطايانا.
+السلام لك أيتها العذراء الملكة الحقيقية، السلام لفخر جنسنا، ولدت لنا عمانوئيل. نسألك: اذكرينا، أيتها الشفيعة المؤتمنة، أمام ربنا يسوع المسيح، ليغفر لنا خطايانا.
+
+بدء قانون الإيمان
+نعظمك يا أم النور الحقيقي، ونمجدك أيتها العذراء القديسة، والدة الإله، لأنك ولدت لنا مخلص العالم، أتى وخلص نفوسنا.
+المجد لكَ يا سيدنا وملكنا المسيح، فخر الرسل، إكليل الشهداء تهليل الصديقين، ثبات الكنائس، غفران الخطايا.
+نبشر بالثالوث القدوس، لاهوت واحد، نسجد له ونمجده. يا رب ارحم. يا رب ارحم. يا رب بارك. أمين.
+
+قانون الإيمان المقدس الأرثوذكسي
+بالحقيقة نؤمن بإله واحد، الله الآب، ضابط الكل، خالق السماء والأرض، ما يُرَى وما لا يرى.
+نؤمن برب واحد يسوع المسيح، ابن الله الوحيد، المولود من الآب قبل كل الدهور، نور من نور، إله حق من إله حق، مولود غير مخلوق، مساو للآب في الجوهر، الذي به كان كل شيء. هذا الذي من أجلنا نحن البشر، ومن أجل خلاصنا، نزل من السماء، وتجسد من الروح القدس ومن مريم العذراء، وتأنس. وصلب عنا على عهد بيلاطس البنطي. وتألم وقبر وقام من بين الأموات في اليوم الثالث كما في الكتب، وصعد إلى السموات، وجلس عن يمين أبيه، وأيضا يأتي في مجده ليدين الأحياء والأموات، الذي ليس لملكه انقضاء.
+نعم نؤمن بالروح القدس، الرب المحيى المنبثق من الآب. نسجد له ونمجده مع الآب والابن، الناطق في الأنبياء.
+وبكنيسة واحدة مقدسة جامعة رسولية.
+ونعترف بمعمودية واحدة لمغفرة الخطايا.
+وننتظر قيامة الأموات وحياة الدهر الآتي. أمين.
+
+كيرياليسون (يا رب ارحم) 41 مرة
+
+قدوس قدوس قدوس
+قدوس، قدوس، قدوس، رب الصباؤوت. السماء والأرض مملوءتان من مجدك وكرامتك. ارحمنا يا الله الآب ضابط الكل. أيها الثالوث القدوس ارحمنا. أيها الرب إله القوات كن معنا، لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك.
+حل واغفر واصفح لنا يا الله عن سيئاتنا، التي صنعناها بإرادتنا والتي صنعناها بغير إرادتنا، التي فعلناها بمعرفة والتي فعلناها بغير معرفة، الخفية والظاهرة. يا رب اغفرها لنا، من أجل اسمك القدوس الذي دعي علينا. كرحمتك يا رب وليس كخطايانا.
+واجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات..
+
+التحليل
+يا رب جميع ما أخطأنا به إليك في هذا اليوم، إن كان بالفعل أو بالقول أو بالفكر أو بجميع الحواس، فاصفح واغفر لنا من أجل اسمك القدوس، كصالح ومحب للبشر. وأنعم علينا اللهم بليلة سالمة، وبهذا النوم طاهرا من كل قلق. وأرسل لنا ملاك السلامة ليحرسنا من كل شر، ومن كل ضربة، ومن كل تجربة العدو. بالنعمة والرأفات ومحبة البشر اللواتي لابنك الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله يليق بك معه المجد والإكرام والعزة. مع الروح القدس المحيي المساوي لك، الآن وكل أوان وإلى دهر الدهور. آمين.
+
+طلبة تصلى آخر كل ساعة
+ارحمنا يا الله ثم ارحمنا. يا من في كل وقت وكل ساعة، في السماء وعلى الأرض، مسجود له وممجد. المسيح إلهنا الصالح، الطويل الروح، الكثير الرحمة، الجزيل التحنن، الذي يحب الصديقين ويرحم الخطاة الذين أولهم أنا. الذي لا يشاء موت الخاطئ مثل ما يرجع ويحيا. الداعي الكل إلى الخلاص لأجل الموعد بالخيرات المنتظرة.
+يا رب اقبل منا في هذه الساعة وكل ساعة طلباتنا. سهل حياتنا، وأرشدنا إلى العمل بوصاياك. قدس أرواحنا. طهر أجسامنا. قوم أفكارنا. نق نياتنا. اشف أمراضنا واغفر خطايانا. ونجنا من كل حزن رديء ووجع قلب. أحطنا بملائكتك القديسين، لكي نكون بمعسكرهم محفوظين ومرشدين، لنصل إلى اتحاد الإيمان وإلى معرفة مجدك غير المحسوس وغير المحدود، فإنك مبارك إلى الأبد. أمين.
+اللهم اجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات...`
+};
+
+function showPrayerText() {
+  let p = getCurrentPrayer();
+  let name = selectedPrayerName || p?.name;
+  if (!name) {
+    showToast('اختار الصلاة أولاً');
+    return;
+  }
+  document.getElementById('prayerTitle').textContent = name;
+  const textEl = document.getElementById('prayerText');
+  textEl.textContent = prayerTexts[name] || localStorage.getItem('prayer_' + name) || 'نص الصلاة الكامل لم يُدرج في هذه النسخة بعد.';
+  textEl.style.fontSize = currentPrayerFontSize + 'px';
+  const card = document.getElementById('prayerTextCard');
+  card.classList.remove('hidden');
+  card.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function resetProfile() {
+  if (confirm('هل تريد إدخال اسم وتاريخ ميلاد جديد؟')) {
+    localStorage.removeItem('profile');
+    document.getElementById('profileName').value = '';
+    document.getElementById('profileBirth').value = '';
+    showPage('setup');
+  }
+}
+
+/* المسبحة الإلكترونية */
+let tasbihCount = parseInt(localStorage.getItem('tasbihCurrent') || '0');
+let tasbihTotal = parseInt(localStorage.getItem('tasbihTotal') || '0');
+
+function renderTasbih() {
+  document.getElementById('tasbihCount').textContent = tasbihCount;
+  document.getElementById('tasbihTotal').textContent = tasbihTotal;
+}
+
+function incrementTasbih() {
+  tasbihCount++;
+  tasbihTotal++;
+  localStorage.setItem('tasbihCurrent', tasbihCount);
+  localStorage.setItem('tasbihTotal', tasbihTotal);
+  recordActivityToday();
+  renderTasbih();
+  if (navigator.vibrate) navigator.vibrate(25);
+  if (tasbihCount % 41 === 0) {
+    showToast('✨ أتممت دورة كيرياليسون (' + tasbihCount + ')!');
+  }
+}
+
+function resetTasbih() {
+  tasbihCount = 0;
+  localStorage.setItem('tasbihCurrent', '0');
+  renderTasbih();
+  showToast('تم تصفير العداد الحالي');
+}
+
+/* الكتاب المقدس */
+const bibleBooks = [
+    { id: "GEN", name: "التكوين", chapters: 50 }, { id: "EXO", name: "الخروج", chapters: 40 },
+    { id: "LEV", name: "اللاويين", chapters: 27 }, { id: "NUM", name: "العدد", chapters: 36 },
+    { id: "DEU", name: "التثنية", chapters: 34 }, { id: "JOS", name: "يشوع", chapters: 24 },
+    { id: "JDG", name: "القضاة", chapters: 21 }, { id: "RUT", name: "راعوث", chapters: 4 },
+    { id: "1SA", name: "صموئيل الأول", chapters: 31 }, { id: "2SA", name: "صموئيل الثاني", chapters: 24 },
+    { id: "1KI", name: "الملوك الأول", chapters: 22 }, { id: "2KI", name: "الملوك الثاني", chapters: 25 },
+    { id: "1CH", name: "أخبار الأيام الأول", chapters: 29 }, { id: "2CH", name: "أخبار الأيام الثاني", chapters: 36 },
+    { id: "EZR", name: "عزرا", chapters: 10 }, { id: "NEH", name: "نحميا", chapters: 13 },
+    { id: "EST", name: "أستير", chapters: 10 }, { id: "JOB", name: "أيوب", chapters: 42 },
+    { id: "PSA", name: "المزامير", chapters: 150 }, { id: "PRO", name: "الأمثال", chapters: 31 },
+    { id: "ECC", name: "الجامعة", chapters: 12 }, { id: "SNG", name: "نشيد الأنشاد", chapters: 8 },
+    { id: "ISA", name: "إشعياء", chapters: 66 }, { id: "JER", name: "إرميا", chapters: 52 },
+    { id: "LAM", name: "مراثي إرميا", chapters: 5 }, { id: "EZK", name: "حزقيال", chapters: 48 },
+    { id: "DAN", name: "دانيال", chapters: 12 }, { id: "HOS", name: "هوشع", chapters: 14 },
+    { id: "JOL", name: "يوئيل", chapters: 3 }, { id: "AMO", name: "عاموس", chapters: 9 },
+    { id: "OBA", name: "عوبديا", chapters: 1 }, { id: "JON", name: "يونان", chapters: 4 },
+    { id: "MIC", name: "ميخا", chapters: 7 }, { id: "NAM", name: "ناحوم", chapters: 3 },
+    { id: "HAB", name: "حبقوق", chapters: 3 }, { id: "ZEP", name: "صفنيا", chapters: 3 },
+    { id: "HAG", name: "حجي", chapters: 2 }, { id: "ZEC", name: "زكريا", chapters: 14 },
+    { id: "MAL", name: "ملاخي", chapters: 4 }, { id: "MAT", name: "متى", chapters: 28 },
+    { id: "MRK", name: "مرقس", chapters: 16 }, { id: "LUK", name: "لوقا", chapters: 24 },
+    { id: "JHN", name: "يوحنا", chapters: 21 }, { id: "ACT", name: "أعمال الرسل", chapters: 28 },
+    { id: "ROM", name: "رومية", chapters: 16 }, { id: "1CO", name: "كورنثوس الأولى", chapters: 16 },
+    { id: "2CO", name: "كورنثوس الثانية", chapters: 13 }, { id: "GAL", name: "غلاطية", chapters: 6 },
+    { id: "EPH", name: "أفسس", chapters: 6 }, { id: "PHP", name: "فيلبي", chapters: 4 },
+    { id: "COL", name: "كولوسي", chapters: 4 }, { id: "1TH", name: "تسالونيكي الأولى", chapters: 5 },
+    { id: "2TH", name: "تسالونيكي الثانية", chapters: 3 }, { id: "1TI", name: "تيموثاوس الأولى", chapters: 6 },
+    { id: "2TI", name: "تيموثاوس الثانية", chapters: 4 }, { id: "TIT", name: "تيطس", chapters: 3 },
+    { id: "PHM", name: "فليمون", chapters: 1 }, { id: "HEB", name: "العبرانيين", chapters: 13 },
+    { id: "JAS", name: "يعقوب", chapters: 5 }, { id: "1PE", name: "بطرس الأولى", chapters: 5 },
+    { id: "2PE", name: "بطرس الثانية", chapters: 3 }, { id: "1JN", name: "يوحنا الأولى", chapters: 5 },
+    { id: "2JN", name: "يوحنا الثانية", chapters: 1 }, { id: "3JN", name: "يوحنا الثالثة", chapters: 1 },
+    { id: "JUD", name: "يهوذا", chapters: 1 }, { id: "REV", name: "الرؤيا", chapters: 22 }
+];
+
+const bookSelect = document.getElementById("bible-book");
+const chapterSelect = document.getElementById("bible-chapter");
+const textContainer = document.getElementById("bible-text-container");
+const statusBox = document.getElementById("bible-offline-status");
+const bulkProgressWrap = document.getElementById("bible-bulk-progress");
+const bulkProgressBar = document.getElementById("bible-bulk-bar");
+let bibleInitialized = false;
+let bibleDbPromise = null;
+let stopBulkCacheRequested = false;
+let isBulkCaching = false;
+
+const TOTAL_BIBLE_CHAPTERS = bibleBooks.reduce((sum, b) => sum + b.chapters, 0);
+
+function openBibleDB() {
+    if (bibleDbPromise) return bibleDbPromise;
+    bibleDbPromise = new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+            reject(new Error("IndexedDB not supported"));
+            return;
+        }
+        const req = indexedDB.open("KhetyBibleOfflineDB", 1);
+        req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains("chapters")) {
+                db.createObjectStore("chapters", { keyPath: "id" });
+            }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+    return bibleDbPromise;
+}
+
+function makeChapterId(bookIndex, chapter) {
+    return `${bookIndex}_${chapter}`;
+}
+
+async function getCachedChapter(bookIndex, chapter) {
+    const id = makeChapterId(bookIndex, chapter);
+    try {
+        const db = await openBibleDB();
+        const result = await new Promise((resolve, reject) => {
+            const tx = db.transaction("chapters", "readonly");
+            const store = tx.objectStore("chapters");
+            const getReq = store.get(id);
+            getReq.onsuccess = () => resolve(getReq.result ? getReq.result.verses : null);
+            getReq.onerror = () => reject(getReq.error);
+        });
+        if (result) return result;
+    } catch (e) {}
+
+    const legacy = localStorage.getItem(`bible_svd_${bookIndex}_${chapter}`);
+    if (legacy) {
+        try {
+            const parsed = JSON.parse(legacy);
+            await saveChapterToCache(bookIndex, chapter, parsed);
+            return parsed;
+        } catch (e) {}
+    }
+    return null;
+}
+
+async function saveChapterToCache(bookIndex, chapter, verses) {
+    const id = makeChapterId(bookIndex, chapter);
+    const db = await openBibleDB();
+    await new Promise((resolve, reject) => {
+        const tx = db.transaction("chapters", "readwrite");
+        const store = tx.objectStore("chapters");
+        const putReq = store.put({ id, bookIndex, chapter, verses });
+        putReq.onsuccess = () => resolve();
+        putReq.onerror = () => reject(putReq.error);
+    });
+}
+
+async function getCachedChaptersCount() {
+    try {
+        const db = await openBibleDB();
+        return await new Promise((resolve) => {
+            const tx = db.transaction("chapters", "readonly");
+            const store = tx.objectStore("chapters");
+            const countReq = store.count();
+            countReq.onsuccess = () => resolve(countReq.result || 0);
+            countReq.onerror = () => resolve(0);
+        });
+    } catch (e) {
+        return 0;
+    }
+}
+
+function renderVerses(bookName, chapter, verses, isOffline) {
+    let html = `<h4 style="color:var(--gold-light);margin-top:0">سفر ${bookName} - الإصحاح ${chapter}</h4>`;
+    verses.forEach(v => {
+        const cleanText = String(v.text || "").replace(/<[^>]*>/g, "");
+        html += `<p style="margin:8px 0"><strong style="color:var(--gold-main);font-size:14px">(${v.verse})</strong> ${cleanText}</p>`;
+    });
+    textContainer.innerHTML = html;
+    textContainer.scrollTop = 0;
+    statusBox.textContent = isOffline ? "وضع القراءة بدون إنترنت (محفوظ على الجهاز)" : "تم الحفظ تلقائياً للقراءة بدون إنترنت";
+}
+
+function initBible() {
+    if (!bookSelect || !chapterSelect || !textContainer) return;
+    if (!bibleInitialized) {
+        bibleBooks.forEach((b, index) => {
+            const opt = document.createElement("option");
+            opt.value = index;
+            opt.textContent = b.name;
+            bookSelect.appendChild(opt);
+        });
+        bibleInitialized = true;
+    }
+
+    const savedBook = parseInt(localStorage.getItem("savedBibleBook") || "39", 10);
+    const savedChapter = parseInt(localStorage.getItem("savedBibleChapter") || "1", 10);
+
+    bookSelect.value = bibleBooks[savedBook] ? savedBook : 39;
+    updateChapters(savedChapter);
+}
+
+function updateChapters(targetChapter = 1) {
+    const bookIndex = parseInt(bookSelect.value, 10) || 0;
+    const totalChapters = bibleBooks[bookIndex].chapters;
+    chapterSelect.innerHTML = "";
+
+    for (let i = 1; i <= totalChapters; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = "إصحاح " + i;
+        chapterSelect.appendChild(opt);
+    }
+    chapterSelect.value = (targetChapter >= 1 && targetChapter <= totalChapters) ? targetChapter : 1;
+    loadChapterText();
+}
+
+async function fetchAndSaveChapter(bookIndex, chapter, retries = 2) {
+    let lastErr;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+            const res = await fetch(`https://bolls.life/get-chapter/SVD/${bookIndex + 1}/${chapter}/`);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const verses = await res.json();
+            if (!Array.isArray(verses) || verses.length === 0) throw new Error("Empty verses");
+            await saveChapterToCache(bookIndex, chapter, verses);
+            return verses;
+        } catch (err) {
+            lastErr = err;
+            await new Promise(r => setTimeout(r, 350 * (attempt + 1)));
+        }
+    }
+    throw lastErr;
+}
+
+function recordBibleProgress(bookName, chapter) {
+    localStorage.setItem("bibleBook", bookName);
+    localStorage.setItem("bibleLast", chapter);
+    localStorage.setItem("bibleReadDate", todayStr());
+    recordActivityToday();
+    updateBibleQuickTile();
+    updateDailyProgressUI();
+}
+
+async function loadChapterText() {
+    const bookIndex = parseInt(bookSelect.value, 10) || 0;
+    const book = bibleBooks[bookIndex];
+    const chapter = parseInt(chapterSelect.value, 10) || 1;
+
+    localStorage.setItem("savedBibleBook", bookIndex);
+    localStorage.setItem("savedBibleChapter", chapter);
+
+    const cachedVerses = await getCachedChapter(bookIndex, chapter);
+    if (cachedVerses) {
+        renderVerses(book.name, chapter, cachedVerses, true);
+        recordBibleProgress(book.name, chapter);
+        return;
+    }
+
+    textContainer.innerHTML = "<p style='text-align:center;color:var(--text-muted)'>جاري تحميل الإصحاح وحفظه...</p>";
+    statusBox.textContent = "";
+
+    try {
+        const verses = await fetchAndSaveChapter(bookIndex, chapter);
+        renderVerses(book.name, chapter, verses, false);
+        recordBibleProgress(book.name, chapter);
+    } catch (error) {
+        textContainer.innerHTML = "<p style='color:var(--danger);text-align:center'>هذا الإصحاح غير محفوظ على الجهاز بعد، ولا يوجد اتصال بالإنترنت حالياً.</p>";
+        statusBox.textContent = "غير متاح أوفلاين بعد";
+    }
+}
+
+async function cacheCurrentBook() {
+    if (isBulkCaching) return;
+    isBulkCaching = true;
+    stopBulkCacheRequested = false;
+
+    const bookIndex = parseInt(bookSelect.value, 10) || 0;
+    const book = bibleBooks[bookIndex];
+    bulkProgressWrap.style.display = "block";
+
+    for (let ch = 1; ch <= book.chapters; ch++) {
+        if (stopBulkCacheRequested) {
+            statusBox.textContent = `تم الإيقاف المؤقت عند إصحاح ${ch} من ${book.name}. اضغط للحفظ لإكمال الباقي.`;
+            break;
+        }
+        const pct = Math.round((ch / book.chapters) * 100);
+        bulkProgressBar.style.width = pct + "%";
+        const exists = await getCachedChapter(bookIndex, ch);
+        if (!exists) {
+            try {
+                await fetchAndSaveChapter(bookIndex, ch);
+                statusBox.textContent = `جاري حفظ سفر ${book.name}: إصحاح ${ch} من ${book.chapters} (${pct}٪)`;
+            } catch (e) {
+                statusBox.textContent = `تعذر تحميل إصحاح ${ch} من ${book.name} مؤقتاً. أعد المحاولة لإكمال باقي الإصحاحات.`;
+                isBulkCaching = false;
+                return;
+            }
+        } else {
+            statusBox.textContent = `سفر ${book.name}: إصحاح ${ch} من ${book.chapters} محفوظ مسبقاً (${pct}٪)`;
+        }
+    }
+
+    if (!stopBulkCacheRequested) {
+        bulkProgressBar.style.width = "100%";
+        statusBox.textContent = `تم حفظ سفر ${book.name} بالكامل للقراءة بدون إنترنت.`;
+    }
+    isBulkCaching = false;
+}
+
+function stopBulkBibleCache() {
+    stopBulkCacheRequested = true;
+}
+
+async function cacheEntireBible() {
+    if (isBulkCaching) {
+        stopBulkCacheRequested = true;
+        return;
+    }
+    isBulkCaching = true;
+    stopBulkCacheRequested = false;
+    const allBtn = document.getElementById("cache-all-btn");
+    if (allBtn) allBtn.textContent = "⏹️ إيقاف التحميل";
+    bulkProgressWrap.style.display = "block";
+
+    let processed = 0;
+    for (let bIdx = 0; bIdx < bibleBooks.length; bIdx++) {
+        const book = bibleBooks[bIdx];
+        for (let ch = 1; ch <= book.chapters; ch++) {
+            processed++;
+            if (stopBulkCacheRequested) {
+                const savedCount = await getCachedChaptersCount();
+                statusBox.textContent = `تم إيقاف التحميل مؤقتاً. المحفوظ حالياً: ${savedCount} من ${TOTAL_BIBLE_CHAPTERS} إصحاحاً.`;
+                isBulkCaching = false;
+                if (allBtn) allBtn.textContent = "📚 استكمال حفظ الكتاب";
+                return;
+            }
+            const pct = Math.round((processed / TOTAL_BIBLE_CHAPTERS) * 100);
+            bulkProgressBar.style.width = pct + "%";
+
+            const exists = await getCachedChapter(bIdx, ch);
+            if (!exists) {
+                try {
+                    await fetchAndSaveChapter(bIdx, ch);
+                    statusBox.textContent = `جاري حفظ الكتاب كاملاً: ${book.name} (${ch}/${book.chapters}) — الإجمالي ${pct}٪`;
+                } catch (e) {
+                    statusBox.textContent = `توقف مؤقت عند ${book.name} إصحاح ${ch}. اضغط «استكمال حفظ الكتاب» للمتابعة.`;
+                    isBulkCaching = false;
+                    if (allBtn) allBtn.textContent = "📚 استكمال حفظ الكتاب";
+                    return;
+                }
+            } else if (ch === book.chapters || processed % 15 === 0) {
+                statusBox.textContent = `جاري فحص وحفظ الكتاب كاملاً: ${book.name} — الإجمالي ${pct}٪`;
+            }
+        }
+    }
+
+    bulkProgressBar.style.width = "100%";
+    const finalCount = await getCachedChaptersCount();
+    statusBox.textContent = `تم حفظ الكتاب المقدس بالكامل (${finalCount} إصحاحاً) على جهازك للقراءة بدون إنترنت.`;
+    isBulkCaching = false;
+    if (allBtn) allBtn.textContent = "📚 حفظ الكتاب كاملاً";
+    showToast("تم حفظ الكتاب المقدس كاملاً ✅");
+}
+
+function nextChapter() {
+    if (chapterSelect.selectedIndex < chapterSelect.options.length - 1) {
+        chapterSelect.selectedIndex++;
+        loadChapterText();
+    } else if (bookSelect.selectedIndex < bookSelect.options.length - 1) {
+        bookSelect.selectedIndex++;
+        updateChapters(1);
+    }
+}
+
+function prevChapter() {
+    if (chapterSelect.selectedIndex > 0) {
+        chapterSelect.selectedIndex--;
+        loadChapterText();
+    } else if (bookSelect.selectedIndex > 0) {
+        bookSelect.selectedIndex--;
+        const prevBookChapters = bibleBooks[bookSelect.value].chapters;
+        updateChapters(prevBookChapters);
+    }
+}
+
+function updateBibleQuickTile() {
+  const b = localStorage.getItem('bibleBook');
+  const l = localStorage.getItem('bibleLast');
+  const el = document.getElementById('quickBibleSub');
+  if (el) el.textContent = b ? `${b} (إصحاح ${l})` : 'الكتاب المقدس كامل';
+}
+
+/* فحص النفس */
+function openExamination() {
+  let saved = localStorage.getItem('examPassword');
+  document.getElementById('passwordTitle').textContent = saved ? '🔒 اكتب كلمة السر لدليل فحص النفس' : '🔐 إنشاء كلمة سر لأول مرة';
+  document.getElementById('passwordConfirm').classList.toggle('hidden', !!saved);
+  document.getElementById('forgotPasswordBtn').classList.toggle('hidden', !saved);
+  document.getElementById('passwordError').textContent = '';
+  document.getElementById('passwordInput').value = '';
+  document.getElementById('passwordConfirm').value = '';
+  showPage('passwordPage');
+}
+
+function insertExamPrompt(text) {
+  const area = document.getElementById('examText');
+  const prefix = area.value.trim() ? '\n\n' : '';
+  area.value += prefix + text + '\n';
+  area.focus();
+}
+
+function forgotExamPassword() {
+  if (!confirm('تنبيه: لو نسيت كلمة السر وغيرتها، هيتم مسح كل اللي كان مكتوب في دليل فحص النفس نهائيًا ومش هينفع يرجع. هل أنت متأكد إنك عايز تكمل؟')) return;
+  localStorage.removeItem('examPassword');
+  localStorage.removeItem('examText');
+  document.getElementById('examText').value = '';
+  openExamination();
+}
+
+function submitPassword() {
+  let saved = localStorage.getItem('examPassword');
+  let pass = document.getElementById('passwordInput').value;
+  let confirmPass = document.getElementById('passwordConfirm').value;
+  let error = document.getElementById('passwordError');
+  if (!pass) {
+    error.textContent = 'اكتب كلمة السر أولاً';
+    return;
+  }
+  if (!saved) {
+    if (pass.length < 4) {
+      error.textContent = 'كلمة السر لازم تكون ٤ أحرف على الأقل';
+      return;
+    }
+    if (pass !== confirmPass) {
+      error.textContent = 'كلمتا السر غير متطابقتين';
+      return;
+    }
+    localStorage.setItem('examPassword', pass);
+    showToast('تم تعيين كلمة السر بنجاح 🔐');
+  } else if (pass !== saved) {
+    error.textContent = 'كلمة السر غير صحيحة، حاول مرة أخرى';
+    return;
+  }
+  document.getElementById('examText').value = localStorage.getItem('examText') || '';
+  document.getElementById('examSavedStatus').textContent = '';
+  showPage('examination');
+}
+
+function saveExam() {
+  localStorage.setItem('examText', document.getElementById('examText').value);
+  document.getElementById('examSavedStatus').textContent = '✓ محفوظ';
+  recordActivityToday();
+  updateDailyProgressUI();
+  showToast('تم حفظ فحص النفس بأمان 🕯️');
+}
+
+/* الملاحظات */
+let notes = [];
+try {
+  notes = JSON.parse(localStorage.getItem('notes') || '[]');
+  if (!Array.isArray(notes)) notes = [];
+} catch(e) { notes = []; }
+let currentNote = -1;
+
+function updateNotesBadge() {
+  const b = document.getElementById('notesCountBadge');
+  if (b) b.textContent = notes.length;
+}
+
+function renderNotes() {
+  updateNotesBadge();
+  let list = document.getElementById('notesList');
+  let query = (document.getElementById('noteSearch')?.value || '').trim().toLowerCase();
+  list.innerHTML = '';
+  const filtered = notes
+    .map((n, idx) => ({...n, idx}))
+    .filter(n => !query || (n.title || '').toLowerCase().includes(query) || (n.content || '').toLowerCase().includes(query));
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="muted" style="text-align:center;padding:24px 10px">${query ? 'لا توجد نتائج مطابقة لبحثك' : 'لا توجد ملاحظات بعد.. اضغط على «＋ ملاحظة جديدة» لتدوين أول تأملاتك ✍️'}</div>`;
+    return;
+  }
+  filtered.forEach(n => {
+    let b = document.createElement('button');
+    b.className = 'listitem';
+    b.innerHTML = `<div><div>📌 ${n.title || 'ملاحظة بدون اسم'}</div>${n.date ? `<div class="muted" style="font-size:11.5px;margin-top:2px">${n.date}</div>` : ''}</div><span class="btn-arrow">تعديل ✎</span>`;
+    b.onclick = () => editNote(n.idx);
+    list.appendChild(b);
+  });
+}
+
+function addNote() {
+  currentNote = -1;
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteContent').value = '';
+  showPage('noteEditor');
+}
+
+function editNote(i) {
+  currentNote = i;
+  document.getElementById('noteTitle').value = notes[i].title;
+  document.getElementById('noteContent').value = notes[i].content;
+  showPage('noteEditor');
+}
+
+function saveNote() {
+  let title = document.getElementById('noteTitle').value.trim();
+  let content = document.getElementById('noteContent').value;
+  if (!title) {
+    showToast('اكتب عنوان للملاحظة الأول');
+    return;
+  }
+  let item = {title, content, date: formatArabicDate()};
+  if (currentNote === -1) notes.push(item);
+  else notes[currentNote] = item;
+  localStorage.setItem('notes', JSON.stringify(notes));
+  updateNotesBadge();
+  showToast('تم حفظ الملاحظة 📝');
+  showPage('notes');
+}
+
+function deleteNote() {
+  if (currentNote === -1) {
+    showPage('notes');
+    return;
+  }
+  if (confirm('متأكد إنك عايز تحذف الملاحظة؟')) {
+    notes.splice(currentNote, 1);
+    localStorage.setItem('notes', JSON.stringify(notes));
+    updateNotesBadge();
+    showToast('تم حذف الملاحظة');
+    showPage('notes');
+  }
+}
+
+/* لمسة اليوم الروحية */
+const dailyVerses = [
+  ['مزمور ٢٣:١', 'الرب راعيَّ فلا يعوزني شيء.'],
+  ['فيلبي ٤:٦', 'لا تهتموا بشيء، بل في كل شيء بالصلاة والدعاء.'],
+  ['مزمور ٤٦:١', 'الله لنا ملجأ وقوة، عونًا في الضيقات.'],
+  ['يوحنا ١٤:٢٧', 'سلامًا أترك لكم، سلامي أعطيكم.'],
+  ['مزمور ١١٨:٢٤', 'هذا هو اليوم الذي صنعه الرب، نبتهج ونفرح فيه.'],
+  ['١ يوحنا ٤:١٩', 'نحن نحبه لأنه هو أحبنا أولًا.'],
+  ['متى ٥:١٦', 'فليضئ نوركم قدام الناس.'],
+  ['إشعياء ٤١:١٠', 'لا تخف لأني معك، لا تتلفت لأني إلهك.'],
+  ['مزمور ٣٤:٨', 'ذوقوا وانظروا ما أطيب الرب! طوبى للإنسان المتكل عليه.'],
+  ['رومية ٨:٢٨', 'كل الأشياء تعمل معًا للخير للذين يحبون الله.']
+];
+
+const dailyChallenges = [
+  'صلّي من أجل شخص محتاج أو متضايق.',
+  'اقرأ ١٠ آيات من الإنجيل وتأمل في آية واحدة.',
+  'اشكر ربنا على ٣ حاجات في حياتك.',
+  'اعمل خدمة صغيرة من غير ما تستنى مقابل.',
+  'سامح شخص في قلبك وصلّي له.',
+  'اقعد ٥ دقايق في هدوء مع ربنا من غير موبايل.',
+  'ابعت كلمة تشجيع لشخص محتاج.'
+];
+
+function dailyIndex() {
+  const d = new Date();
+  return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) % 7);
+}
+
+function renderDailyInspiration() {
+  const baseIdx = dailyIndex();
+  const vIdx = (baseIdx + customVerseOffset) % dailyVerses.length;
+  const dateKey = todayStr();
+  document.getElementById('verseToday').textContent = '«' + dailyVerses[vIdx][1] + '» — ' + dailyVerses[vIdx][0];
+  document.getElementById('challengeToday').textContent = dailyChallenges[baseIdx];
+  const done = localStorage.getItem('challengeDone_' + dateKey) === '1';
+  document.getElementById('challengeDoneBtn').classList.toggle('hidden', done);
+  document.getElementById('challengeDoneMsg').classList.toggle('hidden', !done);
+}
+
+function nextVerse() {
+  customVerseOffset++;
+  renderDailyInspiration();
+}
+
+function copyTodayVerse() {
+  const txt = document.getElementById('verseToday').textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الآية لمشاركتها 📋'));
+  } else {
+    showToast('تم تجهيز الآية');
+  }
+}
+
+function markChallengeDone() {
+  const dateKey = todayStr();
+  localStorage.setItem('challengeDone_' + dateKey, '1');
+  recordActivityToday();
+  renderDailyInspiration();
+  updateDailyProgressUI();
+  showToast('عاش! ربنا يبارك تعبك ❤️');
+}
+
+/* النسخ الاحتياطي والاستعادة */
+function exportBackup() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    data[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `khety_backup_${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('تم تنزيل ملف النسخة الاحتياطية 💾');
+}
+
+function importBackup(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (typeof data !== 'object' || !data) throw new Error();
+      Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+      showToast('تمت استعادة بياناتك بنجاح! جارٍ التحديث...');
+      setTimeout(() => location.reload(), 1000);
+    } catch (err) {
+      showToast('ملف النسخة الاحتياطية غير صالح');
+    }
+  };
+  reader.readAsText(file);
+}
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById('readProgress').style.width = progress + '%';
+});
+
+
+function updateAutoSyncStatus(msg) {
+  const el = document.getElementById('autoSyncStatus');
+  if (el && msg) el.textContent = '— ' + msg;
+}
+
+async function prefetchRequiredFiles() {
+  if (!navigator.onLine) return;
+  const reqFiles = ['manifest.webmanifest', 'icon.svg', 'sw.js'];
+  for (const file of reqFiles) {
+    try {
+      const resp = await fetch(file, { cache: 'no-store' });
+      if (resp.ok && 'caches' in window) {
+        const cache = await caches.open('khety-required-files-v1');
+        await cache.put(file, resp.clone());
+      }
+    } catch (e) {}
+  }
+}
+
+async function autoDownloadBibleAndFilesOnOpen() {
+  if (!navigator.onLine) {
+    const savedCount = await getCachedChaptersCount();
+    updateAutoSyncStatus(savedCount > 0 ? `وضع عدم الاتصال (${savedCount}/${TOTAL_BIBLE_CHAPTERS} إصحاح محفوظ)` : 'غير متصل بالإنترنت حالياً');
+    return;
+  }
+
+  updateAutoSyncStatus('جاري التحقق وتحميل الملفات والكتاب...');
+  await prefetchRequiredFiles();
+
+  const initialCount = await getCachedChaptersCount();
+  if (initialCount >= TOTAL_BIBLE_CHAPTERS) {
+    updateAutoSyncStatus(`الكتاب كاملاً جاهز بدون نت (${initialCount}/${TOTAL_BIBLE_CHAPTERS})`);
+    return;
+  }
+
+  // تحميل الكتاب كاملاً تلقائياً في الخلفية دون تعطيل الواجهة
+  let doneNow = initialCount;
+  const concurrency = 4;
+  const tasks = [];
+  for (let bIdx = 0; bIdx < bibleBooks.length; bIdx++) {
+    const book = bibleBooks[bIdx];
+    for (let ch = 1; ch <= book.chapters; ch++) {
+      tasks.push({ bIdx, ch, bookName: book.name, totalCh: book.chapters });
+    }
+  }
+
+  let cursor = 0;
+  async function worker() {
+    while (cursor < tasks.length) {
+      if (isBulkCaching && stopBulkCacheRequested) break;
+      const idx = cursor++;
+      const item = tasks[idx];
+      try {
+        const exists = await getCachedChapter(item.bIdx, item.ch);
+        if (!exists) {
+          await fetchAndSaveChapter(item.bIdx, item.ch);
+        }
+        doneNow++;
+        if (doneNow % 25 === 0 || doneNow >= TOTAL_BIBLE_CHAPTERS) {
+          const pct = Math.min(100, Math.round((doneNow / TOTAL_BIBLE_CHAPTERS) * 100));
+          updateAutoSyncStatus(`جاري تحميل الكتاب تلقائياً: ${pct}٪`);
+        }
+      } catch (e) {
+        // يتجاهل الخطأ المؤقت ليستكمل باقي الإصحاحات
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  const finalCount = await getCachedChaptersCount();
+  if (finalCount >= TOTAL_BIBLE_CHAPTERS) {
+    updateAutoSyncStatus(`تم تحميل الكتاب كاملاً (${finalCount}/${TOTAL_BIBLE_CHAPTERS}) للقراءة بدون نت ✓`);
+  } else {
+    updateAutoSyncStatus(`تم حفظ ${finalCount} من ${TOTAL_BIBLE_CHAPTERS} إصحاحاً تلقائياً`);
+  }
+}
+
+/* التهيئة الأولية */
+applyTheme(localStorage.getItem('appTheme') || 'dark');
+updateBibleQuickTile();
+updateNotesBadge();
+renderTasbih();
+refreshPrayerBadge();
+renderDailyInspiration();
+updateDailyProgressUI();
+setInterval(refreshPrayerBadge, 60000);
+updateWelcome();
+
+setTimeout(() => {
+  autoDownloadBibleAndFilesOnOpen().catch(() => {});
+}, 600);
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
